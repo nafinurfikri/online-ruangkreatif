@@ -320,7 +320,7 @@ export default function CourseDetailPage({
             <div className="-mt-12 sm:-mt-16">
                 <div className="relative isolate">
                     <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 flex justify-center">
-                        <div className="h-[22rem] w-[68rem] rounded-full bg-gradient-to-r from-[#2547F9]/30 via-[#1e3fd4]/25 to-transparent blur-3xl" />
+                        <div className="h-[22rem] w-[68rem] rounded-full bg-gradient-to-r from-[#8EBE2C]/30 via-[#F8BF08]/25 to-transparent blur-3xl" />
                     </div>
                     <div className="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28 space-y-12">
                         <CourseHeroSection
@@ -408,7 +408,7 @@ function CourseHeroSection({
                     transition={{ delay: 0.1, duration: 0.6 }}
                     className="group relative overflow-hidden rounded-3xl border border-slate-200/60 bg-slate-900/5 shadow-xl"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#2547F9]/20 via-transparent to-[#1e3fd4]/35 opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#8EBE2C]/20 via-transparent to-[#F8BF08]/35 opacity-80" />
                     <img
                         src={course.image}
                         alt={course.title}
@@ -422,15 +422,15 @@ function CourseHeroSection({
                         <Badge
                             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-wider text-white uppercase shadow-md"
                             style={{
-                                background: 'linear-gradient(to right, #2547F9, #1e3fd4)',
-                                boxShadow: '0 12px 20px -8px rgba(37, 71, 249, 0.45)',
+                                background: 'linear-gradient(to right, #8EBE2C, #F8BF08)',
+                                boxShadow: '0 12px 20px -8px #7EAD1F',
                             }}
                         >
                             <Star className="h-3.5 w-3.5 fill-current" />
                             Kelas Premium
                         </Badge>
                         {course.category ? (
-                            <Badge className="rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-blue-700 shadow-sm">
+                            <Badge className="rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#F8BF08] shadow-sm">
                                 {course.category.name}
                             </Badge>
                         ) : null}
@@ -440,7 +440,7 @@ function CourseHeroSection({
                             </Badge>
                         ) : null}
                         {course.type ? (
-                            <Badge className="rounded-full bg-purple-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-purple-700 shadow-sm">
+                            <Badge className="rounded-full bg-purple-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-[#8EBE2C] shadow-sm">
                                 {course.type.name}
                             </Badge>
                         ) : null}
@@ -477,7 +477,7 @@ function CourseHeroSection({
                                 key={label}
                                 className="flex items-center gap-3 rounded-2xl border border-slate-200/70 bg-slate-100/60 p-4 text-sm text-slate-600 shadow-sm"
                             >
-                                <div className="flex size-10 items-center justify-center rounded-xl bg-white text-[#2547F9] shadow-inner">
+                                <div className="flex size-10 items-center justify-center rounded-xl bg-white text-[#8EBE2C] shadow-inner">
                                     <Icon className="h-5 w-5" />
                                 </div>
                                 <div className="flex flex-col">
@@ -507,7 +507,7 @@ function CourseHeroSection({
                                 Harga kelas
                             </p>
                             <div className="mt-2 flex items-end gap-3">
-                                <span className="bg-gradient-to-r from-[#2547F9] to-[#1e3fd4] bg-clip-text text-3xl font-bold leading-none text-transparent sm:text-4xl">
+                                <span className="bg-gradient-to-r from-[#8EBE2C] to-[#F8BF08] bg-clip-text text-3xl font-bold leading-none text-transparent sm:text-4xl">
                                     {currency.format(course.finalPrice)}
                                 </span>
                                 {hasDiscount ? (
@@ -540,7 +540,7 @@ function CourseHeroSection({
                             asChild
                             size="lg"
                             className="h-14 w-full rounded-2xl text-base font-bold text-white shadow-lg transition-all hover:shadow-xl"
-                            style={{ background: 'linear-gradient(to right, #2547F9, #1e3fd4)' }}
+                            style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}
                         >
                             <Link href={`/checkout/${course.slug}`} prefetch>
                                 Beli kelas sekarang
@@ -592,7 +592,7 @@ function CourseHeroSection({
                             ) : null}
                             <AvatarFallback
                                 className="text-base font-bold text-white"
-                                style={{ background: 'linear-gradient(to right, #2547F9, #1e3fd4)' }}
+                                style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}
                             >
                                 {getInitials(course.instructor.name)}
                             </AvatarFallback>
@@ -706,9 +706,9 @@ function CourseDetailSections({
                             <TabsTrigger
                                 key={value}
                                 value={value}
-                                className="group relative flex w-full min-w-0 flex-1 items-start gap-3 rounded-2xl border border-transparent bg-white px-3 py-4 text-left text-xs font-medium text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/60 hover:text-slate-900 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2547F9]/30 sm:gap-4 sm:px-6 sm:py-5 sm:text-sm data-[state=active]:border-[#2547F9] data-[state=active]:bg-gradient-to-br data-[state=active]:from-[#2547F9]/10 data-[state=active]:to-[#1e3fd4]/10 data-[state=active]:text-slate-900 data-[state=active]:shadow-lg"
+                                className="group relative flex w-full min-w-0 flex-1 items-start gap-3 rounded-2xl border border-transparent bg-white px-3 py-4 text-left text-xs font-medium text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/60 hover:text-slate-900 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EBE2C]/30 sm:gap-4 sm:px-6 sm:py-5 sm:text-sm data-[state=active]:border-[#8EBE2C] data-[state=active]:bg-gradient-to-br data-[state=active]:from-[#8EBE2C]/10 data-[state=active]:to-[#F8BF08]/10 data-[state=active]:text-slate-900 data-[state=active]:shadow-lg"
                             >
-                                <span className="flex size-9 items-center justify-center rounded-xl bg-blue-50 text-[#2547F9] transition group-data-[state=active]:bg-[#2547F9] group-data-[state=active]:text-white sm:size-11">
+                                <span className="flex size-9 items-center justify-center rounded-xl bg-blue-50 text-[#8EBE2C] transition group-data-[state=active]:bg-[#8EBE2C] group-data-[state=active]:text-white sm:size-11">
                                     <Icon className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px]" />
                                 </span>
                                 <span className="flex min-w-0 flex-col">
@@ -729,7 +729,7 @@ function CourseDetailSections({
                         {sections.length ? (
                             <div className="space-y-4">
                                 {shouldLimitPreview ? (
-                                    <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white px-6 py-4 text-sm text-amber-700 shadow-sm">
+                                    <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-white px-6 py-4 text-sm text-[1B211A] shadow-sm">
                                         <Info className="mt-0.5 h-5 w-5 shrink-0" />
                                         <p>
                                             Kamu belum terdaftar di kelas ini. {previewLimit} video bisa dipratinjau
@@ -882,7 +882,7 @@ function CourseDetailSections({
                                                         <span className="w-7 font-semibold text-slate-700">{rating}★</span>
                                                         <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                                                             <div
-                                                                className="h-full rounded-full bg-gradient-to-r from-[#2547F9] to-[#1e3fd4] transition-all"
+                                                                className="h-full rounded-full bg-gradient-to-r from-[#8EBE2C] to-[#F8BF08] transition-all"
                                                                 style={{ width: `${percent}%` }}
                                                             />
                                                         </div>
@@ -916,7 +916,7 @@ function CourseDetailSections({
                                                         {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
                                                         <AvatarFallback
                                                             className="text-sm font-semibold text-white"
-                                                            style={{ background: 'linear-gradient(to right, #2547F9, #1e3fd4)' }}
+                                                            style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}
                                                         >
                                                             {getInitials(displayName)}
                                                         </AvatarFallback>

@@ -41,11 +41,11 @@ export default function ProfilePage({ profile, stats }: ProfilePageProps) {
                 <Card className="border-slate-200">
                     <CardContent className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
-                            <Avatar className="size-16 border-4 border-[#2547F9]/20">
+                            <Avatar className="size-16 border-4 border-[#8EBE2C]/20">
                                 {profile.avatar ? (
                                     <AvatarImage src={profile.avatar} alt={profile.name} />
                                 ) : null}
-                                <AvatarFallback className="bg-[#2547F9] text-lg font-semibold text-white">
+                                <AvatarFallback className="bg-[#8EBE2C] text-lg font-semibold text-white">
                                     {initials}
                                 </AvatarFallback>
                             </Avatar>
@@ -62,10 +62,10 @@ export default function ProfilePage({ profile, stats }: ProfilePageProps) {
                             </div>
                         </div>
                         <div className="flex flex-wrap gap-2">
-                            <Button asChild variant="outline" className="rounded-full border-[#2547F9] text-[#2547F9] hover:bg-[#2547F9]/10">
+                            <Button asChild variant="outline" className="rounded-full border-[#8EBE2C] text-[#8EBE2C] hover:bg-[#8EBE2C]/10">
                                 <Link href="/settings/profile">Ubah Profil</Link>
                             </Button>
-                            <Button asChild className="rounded-full bg-[#2547F9] px-5 text-white hover:bg-[#1e3fd4]">
+                            <Button asChild className="rounded-full bg-[#8EBE2C] px-5 text-white hover:bg-[#F8BF08]">
                                 <Link href="/dashboard/transactions">Lihat Transaksi</Link>
                             </Button>
                         </div>

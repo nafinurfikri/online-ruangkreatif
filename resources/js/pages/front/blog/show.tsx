@@ -130,7 +130,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                 className="h-full w-full object-cover"
                             />
                         ) : (
-                            <div className="h-full w-full bg-gradient-to-br from-blue-700 via-blue-500 to-indigo-700" />
+                            <div className="h-full w-full bg-gradient-to-br from-[#F8BF08] via-blue-500 to-indigo-700" />
                         )}
                         <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[2px]" />
                     </div>
@@ -191,7 +191,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                             />
                                         </div>
                                     )}
-                                    <div className="prose prose-slate mx-auto max-w-none px-6 py-10 prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-blue-600 prose-blockquote:border-blue-200 prose-blockquote:text-slate-600 prose-img:rounded-xl sm:px-10 lg:px-16">
+                                    <div className="prose prose-slate mx-auto max-w-none px-6 py-10 prose-headings:text-slate-900 prose-p:text-slate-700 prose-a:text-[#7EAD1F] prose-blockquote:border-blue-200 prose-blockquote:text-slate-600 prose-img:rounded-xl sm:px-10 lg:px-16">
                                         {post.body ? (
                                             <div
                                                 dangerouslySetInnerHTML={{
@@ -221,7 +221,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                         />
                                         <Button
                                             type="button"
-                                            className="h-11 rounded-full bg-blue-600 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-600/90"
+                                            className="h-11 rounded-full bg-[#7EAD1F] px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 hover:bg-[#7EAD1F]/90"
                                         >
                                             Langganan
                                         </Button>
@@ -240,10 +240,10 @@ export default function BlogShow({ post, related = [] }: Props) {
                                     <dl className="mt-4 space-y-3 text-sm text-slate-600">
                                         {post.category?.name && (
                                             <div className="flex items-center justify-between rounded-xl bg-blue-50/70 px-4 py-3">
-                                                <dt className="font-medium text-blue-700">
+                                                <dt className="font-medium text-[#F8BF08]">
                                                     Kategori
                                                 </dt>
-                                                <dd className="text-blue-600">
+                                                <dd className="text-[#7EAD1F]">
                                                     {post.category.name}
                                                 </dd>
                                             </div>
@@ -279,7 +279,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="w-full justify-center rounded-full border-blue-200 text-blue-600 hover:bg-blue-50"
+                                        className="w-full justify-center rounded-full border-blue-200 text-[#7EAD1F] hover:bg-blue-50"
                                         onClick={handleCopyLink}
                                     >
                                         <Share2 className="mr-2 h-4 w-4" />
@@ -292,7 +292,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                                 href={href}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-600 transition hover:border-blue-200 hover:bg-blue-100"
+                                                className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-[#7EAD1F] transition hover:border-blue-200 hover:bg-blue-100"
                                             >
                                                 <Icon className="h-4 w-4" />
                                                 {label}
@@ -316,7 +316,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                     </div>
                                     <Link
                                         href="/blog"
-                                        className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-600 shadow-sm transition hover:border-blue-300 hover:text-blue-700"
+                                        className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-[#7EAD1F] shadow-sm transition hover:border-blue-300 hover:text-[#F8BF08]"
                                     >
                                         Lihat semua artikel
                                         <ArrowUpRight className="h-4 w-4" />
@@ -345,7 +345,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                                 <div className="flex flex-1 flex-col p-6">
                                                     <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-wide text-slate-500">
                                                         {item.category?.name && (
-                                                            <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-600">
+                                                            <span className="rounded-full bg-blue-50 px-3 py-1 text-[#7EAD1F]">
                                                                 {item.category?.name}
                                                             </span>
                                                         )}
@@ -366,7 +366,7 @@ export default function BlogShow({ post, related = [] }: Props) {
                                                     )}
                                                     <Link
                                                         href={`/blog/${item.slug}`}
-                                                        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition group-hover:gap-3"
+                                                        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#7EAD1F] transition group-hover:gap-3"
                                                     >
                                                         Baca selengkapnya
                                                         <ArrowUpRight className="h-4 w-4" />

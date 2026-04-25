@@ -122,7 +122,9 @@ class VideoProgressController extends Controller
         $currentVideo->load('section.kelas.sections.videos');
 
         $allSections = $currentVideo->section->kelas->sections()
-            ->with('videos')
+            ->with(['videos' => function ($query) {
+                $query->orderBy('id');
+            }])
             ->orderBy('id')
             ->get();
 

@@ -28,7 +28,7 @@ export function CategoryShowcaseSection({ categories }: CategoryShowcaseSectionP
                     transition={{ duration: 0.6 }}
                     className="text-center"
                 >
-                    <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-[#7EAD1F]">
                         Kategori pilihan
                     </p>
                     <h2 className="mt-2 text-3xl font-semibold text-slate-900 sm:text-4xl">
@@ -66,7 +66,7 @@ export function CategoryShowcaseSection({ categories }: CategoryShowcaseSectionP
                             )}
                             <div className="relative flex h-full flex-col justify-between gap-6">
                                 <div className="space-y-3">
-                                    <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                                    <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#7EAD1F]">
                                         {category.courses_count} kelas
                                     </span>
                                     <h3 className="text-xl font-semibold text-slate-900">
@@ -76,7 +76,7 @@ export function CategoryShowcaseSection({ categories }: CategoryShowcaseSectionP
                                         Kelas pilihan dengan mentor terbaik di bidang {category.name.toLowerCase()}.
                                     </p>
                                 </div>
-                                <div className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600">
+                                <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#7EAD1F]">
                                     Lihat kelas
                                     <ArrowRight className="h-4 w-4 transition duration-300 group-hover:translate-x-1" />
                                 </div>

@@ -172,7 +172,7 @@ export default function QuizPage({
                         {/* Progress Bar */}
                         <div className="h-1 w-full bg-slate-200">
                             <div
-                                className="h-full bg-gradient-to-r from-blue-600 to-indigo-600 transition-all duration-300"
+                                className="h-full bg-gradient-to-r from-[#7EAD1F] to-indigo-600 transition-all duration-300"
                                 style={{ width: `${progress}%` }}
                             />
                         </div>
@@ -187,7 +187,7 @@ export default function QuizPage({
                             <Card className="border-blue-200 bg-blue-50">
                                 <CardContent className="p-4">
                                     <div className="flex gap-3">
-                                        <AlertCircle className="h-5 w-5 shrink-0 text-blue-600" />
+                                        <AlertCircle className="h-5 w-5 shrink-0 text-[#7EAD1F]" />
                                         <div className="space-y-1">
                                             <p className="text-sm font-medium text-blue-900">
                                                 Informasi Quiz
@@ -246,7 +246,7 @@ export default function QuizPage({
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">
                                             <div className="flex items-center gap-2 mb-2">
-                                                <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+                                                <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-[#F8BF08]">
                                                     Soal {currentQuestionIndex + 1}
                                                 </span>
                                                 <Badge variant="secondary" className="text-xs">
@@ -290,7 +290,7 @@ export default function QuizPage({
                                                             "w-full rounded-xl border-2 p-4 text-left transition-all duration-200",
                                                             "hover:border-blue-300 hover:bg-blue-50",
                                                             isSelected
-                                                                ? "border-blue-600 bg-blue-50 shadow-sm"
+                                                                ? "border-[#7EAD1F] bg-blue-50 shadow-sm"
                                                                 : "border-slate-200 bg-white"
                                                         )}
                                                     >
@@ -298,7 +298,7 @@ export default function QuizPage({
                                                             <div className={cn(
                                                                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-bold transition-colors",
                                                                 isSelected
-                                                                    ? "border-blue-600 bg-blue-600 text-white"
+                                                                    ? "border-[#7EAD1F] bg-[#7EAD1F] text-white"
                                                                     : "border-slate-300 bg-white text-slate-600"
                                                             )}>
                                                                 {isSelected ? (
@@ -374,7 +374,7 @@ export default function QuizPage({
                                                 className={cn(
                                                     "flex h-10 w-full items-center justify-center rounded-lg border-2 text-sm font-bold transition-all",
                                                     isCurrent
-                                                        ? "border-blue-600 bg-blue-600 text-white shadow-lg"
+                                                        ? "border-[#7EAD1F] bg-[#7EAD1F] text-white shadow-lg"
                                                         : isAnswered
                                                         ? "border-emerald-600 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                                                         : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"

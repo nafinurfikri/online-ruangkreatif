@@ -36,16 +36,16 @@ const contactChannels = (settings: Settings) => [
     {
         title: 'Email Kami',
         description: 'Tim support siap membantu kebutuhan Anda.',
-        action: settings.email || 'support@skillup.id',
+        action: settings.email || 'online@ruangkreatif.com',
         icon: Mail,
-        href: `mailto:${settings.email || 'support@skillup.id'}`,
+        href: `mailto:${settings.email || 'online@ruangkreatif.com'}`,
     },
     {
         title: 'Telepon / WhatsApp',
         description: 'Hubungi kami untuk konsultasi dan kolaborasi.',
-        action: settings.phone || '+62 812-0000-1234',
+        action: settings.phone || '+62 851-8060-0560',
         icon: Phone,
-        href: `https://wa.me/${(settings.phone || '').replace(/[^0-9]/g, '') || '6281200001234'}`,
+        href: `https://wa.me/${(settings.phone || '').replace(/[^0-9]/g, '') || '6285180600560'}`,
     },
     {
         title: 'Live Chat',
@@ -125,7 +125,7 @@ export default function ContactPage({ settings = {} }: Props) {
                                         <a
                                             key={channel.title}
                                             href={channel.href}
-                                            className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/95 px-5 py-4 transition hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-r hover:from-[#2547F9] hover:to-[#1e3fd4] hover:text-white hover:shadow-xl"
+                                            className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/95 px-5 py-4 transition hover:-translate-y-1 hover:border-transparent hover:bg-gradient-to-r hover:from-[#8EBE2C] hover:to-[#F8BF08] hover:text-white hover:shadow-xl"
                                         >
                                             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-white/20 group-hover:text-white">
                                                 <channel.icon className="h-5 w-5" />
@@ -171,7 +171,7 @@ export default function ContactPage({ settings = {} }: Props) {
                                                         href={social.href!}
                                                         target="_blank"
                                                         rel="noreferrer"
-                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-transparent hover:bg-gradient-to-r hover:from-[#2547F9] hover:to-[#1e3fd4] hover:text-white"
+                                                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition hover:border-transparent hover:bg-gradient-to-r hover:from-[#8EBE2C] hover:to-[#F8BF08] hover:text-white"
                                                     >
                                                         <Icon className="h-5 w-5" />
                                                     </a>
@@ -184,14 +184,14 @@ export default function ContactPage({ settings = {} }: Props) {
                         </div>
 
                         <div className="flex flex-col gap-6">
-                            <div className="rounded-3xl border border-primary/10 bg-gradient-to-br from-[#2547F9] to-[#1e3fd4] p-6 text-white shadow-lg sm:p-8">
+                            <div className="rounded-3xl border border-primary/10 bg-gradient-to-br from-[#8EBE2C] to-[#F8BF08] p-6 text-white shadow-lg sm:p-8">
                                 <h2 className="text-2xl font-semibold">Butuh bantuan cepat?</h2>
                                 <p className="mt-3 text-sm text-blue-100">
                                     Tim kami tersedia melalui live chat tiap hari kerja pukul 09.00 - 18.00 WIB.
                                 </p>
                                 <a
                                     id="live-chat"
-                                    href="https://wa.me/6281200001234"
+                                    href="https://wa.me/6285180600560"
                                     target="_blank"
                                     rel="noreferrer"
                                     className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-primary shadow-lg transition hover:bg-slate-100"
@@ -207,8 +207,8 @@ export default function ContactPage({ settings = {} }: Props) {
                                     Untuk kebutuhan kemitraan, media, atau dukungan teknis.
                                 </p>
                                 <div className="mt-4 space-y-3 text-sm font-medium text-primary">
-                                    <a href={`mailto:${settings.email || 'hello@skillup.id'}`} className="block hover:underline">
-                                        {settings.email || 'hello@skillup.id'}
+                                    <a href={`mailto:${settings.email || 'online@ruangkreatif.com'}`} className="block hover:underline">
+                                        {settings.email || 'online@ruangkreatif.com'}
                                     </a>
                                     <a href="mailto:partnership@skillup.id" className="block hover:underline">
                                         partnership@skillup.id

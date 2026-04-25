@@ -30,7 +30,7 @@ import * as React from 'react';
 
 export default function Navbar() {
     const { settings } = usePage<PageProps>().props;
-    const siteName = settings?.site_name || 'Laravel Starter Kit';
+    const siteName = settings?.site_name || 'ruangkreatif Online';
     const siteLogo = settings?.logo;
     const [isScrolled, setIsScrolled] = React.useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -76,7 +76,7 @@ export default function Navbar() {
                     : 'bg-white/95 backdrop-blur-sm',
             )}
         >
-            <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <div className="mx-auto flex h-20 max-w-screen-2xl items-center justify-between gap-4 px-4 sm:px-6">
                 {/* Logo - Kiri */}
                 <Link
                     href="/"

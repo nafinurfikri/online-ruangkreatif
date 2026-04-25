@@ -25,13 +25,13 @@ export function CrudActions({
   return (
     <div className={`flex flex-wrap gap-2 ${className ?? ''}`}>
       {detailHref ? (
-        <Button size="sm" asChild className="bg-blue-600 text-white hover:bg-blue-700">
+        <Button size="sm" asChild className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]">
           <Link href={detailHref}>
             <Eye className="h-4 w-4" /> Detail
           </Link>
         </Button>
       ) : onDetail ? (
-        <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700" onClick={onDetail}>
+        <Button size="sm" className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]" onClick={onDetail}>
           <Eye className="h-4 w-4" /> Detail
         </Button>
       ) : null}
@@ -87,7 +87,7 @@ export function ReviewActions({
         </Button>
       )}
       {detailHref && (
-        <Button size="sm" asChild className="bg-blue-600 text-white hover:bg-blue-700">
+        <Button size="sm" asChild className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]">
           <Link href={detailHref}>
             <Eye className="h-4 w-4" /> Detail
           </Link>

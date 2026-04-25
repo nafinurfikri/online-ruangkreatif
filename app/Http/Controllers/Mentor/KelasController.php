@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\File;
-use Illuminate\Validation\Rules\In;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -115,11 +114,28 @@ class KelasController extends Controller
             'user:id,name,email',
             'sections.videos',
             'quizzes.quizAnswers',
-            'transactions' => fn ($query) => $query->paid()->with('user:id,name'),
+            'benefits:id,name',
+            'transactions' => fn ($query) => $query->paid()->with('user:id,name,email')->latest()->limit(5),
+            'enrollments' => fn ($query) => $query->with('user:id,name,email')->latest()->limit(5),
+            'discussions' => fn ($query) => $query->with('user:id,name')->latest()->limit(5),
+            'reviews' => fn ($query) => $query->published()->with('user:id,name')->latest()->limit(5),
         ]);
 
-        return Inertia::render('kelas/show', [
+        // Calculate statistics
+        $stats = [
+            'total_students' => $kelas->enrollments()->count(),
+            'total_sales' => $kelas->transactions()->paid()->count(),
+            'total_revenue' => $kelas->transactions()->paid()->sum('total'),
+            'total_discussions' => $kelas->discussions()->count(),
+            'total_reviews' => $kelas->reviews()->published()->count(),
+            'average_rating' => $kelas->averageRating(),
+            'total_videos' => $kelas->sections->sum(fn ($section) => $section->videos->count()),
+            'total_quizzes' => $kelas->quizzes->count(),
+        ];
+
+        return Inertia::render('Mentor/Kelas/Show', [
             'kelas' => $kelas,
+            'stats' => $stats,
             'canManage' => true,
             'canReview' => false,
             'basePath' => '/mentor/kelas',
@@ -269,8 +285,19 @@ class KelasController extends Controller
         $existingIds = [];
 
         foreach ($quizzes as $quizData) {
+            // Handle new image upload
             if (isset($quizData['image']) && $quizData['image'] instanceof \Illuminate\Http\UploadedFile) {
+                // Delete old image if updating existing quiz
+                if (isset($quizData['id'])) {
+                    $existingQuiz = $kelas->quizzes()->where('id', $quizData['id'])->first();
+                    if ($existingQuiz && $existingQuiz->image) {
+                        Storage::disk('public')->delete($existingQuiz->image);
+                    }
+                }
                 $quizData['image'] = $quizData['image']->store('quizzes', 'public');
+            } elseif (!isset($quizData['image']) || $quizData['image'] === null || $quizData['image'] === '') {
+                // If no image provided, remove it from payload to keep existing image
+                unset($quizData['image']);
             }
 
             $payload = Arr::except($quizData, ['answers']);

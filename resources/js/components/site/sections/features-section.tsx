@@ -38,7 +38,7 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                             className="text-transparent"
                             style={{
                                 backgroundImage:
-                                    'linear-gradient(to right, #2547F9, #1e3fd4, #1837af)',
+                                    'linear-gradient(to right, #8EBE2C, #F8BF08, #8EBE2C)',
                                 WebkitBackgroundClip: 'text',
                                 backgroundClip: 'text',
                             }}
@@ -69,13 +69,13 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                                 }}
                                 className="group relative"
                             >
-                                <div className="h-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#2547F9] hover:shadow-xl">
+                                <div className="h-full rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#8EBE2C] hover:shadow-xl">
                                     {/* Icon */}
                                     <div
                                         className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-xl transition-all duration-300 group-hover:scale-110"
                                         style={{
                                             background:
-                                                'linear-gradient(to bottom right, #2547F9, #1e3fd4)',
+                                                'linear-gradient(to bottom right, #8EBE2C, #F8BF08)',
                                         }}
                                     >
                                         <IconComponent className="h-7 w-7 text-white" />
@@ -92,7 +92,7 @@ export function FeaturesSection({ features }: FeaturesSectionProps) {
                                     {/* Hover Effect Line */}
                                     <div
                                         className="absolute bottom-0 left-0 h-1 w-0 rounded-full transition-all duration-300 group-hover:w-full"
-                                        style={{ backgroundColor: '#2547F9' }}
+                                        style={{ backgroundColor: '#8EBE2C' }}
                                     ></div>
                                 </div>
                             </motion.div>

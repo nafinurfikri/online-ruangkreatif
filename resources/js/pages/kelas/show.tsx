@@ -11,6 +11,8 @@ import {
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
+import { ApproveRejectDialogs } from './show_dialogs';
 import {
     ArrowLeft,
     BookOpen,
@@ -176,13 +178,25 @@ export default function Show({ kelas, canManage = false, canReview = false, base
         return url;
     };
 
+    const [approveDialogOpen, setApproveDialogOpen] = useState(false);
+    const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
+    const [rejectReason, setRejectReason] = useState('');
+
     const handleApprove = () => {
-        router.post(`${basePath}/${kelas.id}/approve`, {}, { preserveScroll: true });
+        router.post(`${basePath}/${kelas.id}/approve`, {}, {
+            preserveScroll: true,
+            onSuccess: () => setApproveDialogOpen(false),
+        });
     };
 
     const handleReject = () => {
-        const reason = window.prompt('Masukkan alasan penolakan (opsional):', '');
-        router.post(`${basePath}/${kelas.id}/reject`, { reason }, { preserveScroll: true });
+        router.post(`${basePath}/${kelas.id}/reject`, { reason: rejectReason }, {
+            preserveScroll: true,
+            onSuccess: () => {
+                setRejectDialogOpen(false);
+                setRejectReason('');
+            },
+        });
     };
 
     const statusMeta = STATUS_LABEL[kelas.status] ?? STATUS_LABEL.draft;
@@ -239,10 +253,10 @@ export default function Show({ kelas, canManage = false, canReview = false, base
                         )}
                         {canReview && (
                             <div className="flex gap-2">
-                                <Button variant="outline" size="sm" onClick={handleApprove}>
+                                <Button variant="outline" size="sm" onClick={() => setApproveDialogOpen(true)}>
                                     <Check className="mr-2 h-4 w-4" /> Terima
                                 </Button>
-                                <Button variant="outline" size="sm" onClick={handleReject}>
+                                <Button variant="outline" size="sm" onClick={() => setRejectDialogOpen(true)}>
                                     <XIcon className="mr-2 h-4 w-4" /> Tolak
                                 </Button>
                             </div>
@@ -577,6 +591,18 @@ export default function Show({ kelas, canManage = false, canReview = false, base
                     </div>
                 </div>
             </div>
+
+            <ApproveRejectDialogs
+                kelasTitle={kelas.title}
+                approveDialogOpen={approveDialogOpen}
+                setApproveDialogOpen={setApproveDialogOpen}
+                rejectDialogOpen={rejectDialogOpen}
+                setRejectDialogOpen={setRejectDialogOpen}
+                rejectReason={rejectReason}
+                setRejectReason={setRejectReason}
+                handleApprove={handleApprove}
+                handleReject={handleReject}
+            />
         </AppLayout>
     );
-}
+};

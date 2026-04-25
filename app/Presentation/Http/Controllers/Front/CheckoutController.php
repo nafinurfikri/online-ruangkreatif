@@ -8,19 +8,20 @@ use App\Models\Kelas;
 use App\Models\PromoCode;
 use App\Models\Setting;
 use App\Presentation\Http\Resources\CourseResource;
-use App\Services\TripayService;
+use App\Services\DuitkuService;
 use App\Services\ImageService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Inertia\Response as InertiaResponse;
 
 class CheckoutController extends Controller
 {
     public function __construct(
         private readonly CheckoutService $checkoutService,
-        private readonly TripayService $tripayService,
+        private readonly DuitkuService $duitkuService,
         private readonly ImageService $imageService,
     ) {
     }
@@ -43,21 +44,6 @@ class CheckoutController extends Controller
             ->orderBy('name')
             ->get(['id', 'name', 'code', 'discount']);
 
-        $tripayChannels = collect($this->tripayService->getPaymentChannels())
-            ->filter(static fn ($channel) => ($channel['active'] ?? false) === true)
-            ->map(static function ($channel) {
-                return [
-                    'code' => $channel['code'] ?? '',
-                    'name' => $channel['name'] ?? ($channel['code'] ?? ''),
-                    'group' => $channel['group'] ?? null,
-                    'feeCustomer' => (float) ($channel['fee_customer'] ?? 0),
-                    'feeMerchant' => (float) ($channel['fee_merchant'] ?? 0),
-                    'iconUrl' => $channel['icon_url'] ?? null,
-                ];
-            })
-            ->values()
-            ->all();
-
         $courseResource = CourseResource::make($course)->resolve();
         $courseResource['image'] = $this->imageService->url($courseResource['image'] ?? null);
 
@@ -66,11 +52,10 @@ class CheckoutController extends Controller
             'course' => $courseResource,
             'promos' => $promos,
             'alreadyEnrolled' => $alreadyEnrolled,
-            'tripayChannels' => $tripayChannels,
         ]);
     }
 
-    public function store(Request $request, string $slug): RedirectResponse
+    public function store(Request $request, string $slug): RedirectResponse|InertiaResponse
     {
         $course = Kelas::query()
             ->where('slug', $slug)
@@ -78,9 +63,9 @@ class CheckoutController extends Controller
             ->firstOrFail();
 
         $validated = $request->validate([
-            'payment_method' => 'required|in:cash,tripay',
+            'payment_method' => 'required|in:cash,duitku',
             'promo_code' => 'nullable|string|max:32',
-            'payment_channel' => 'required_if:payment_method,tripay|string|max:50',
+            'payment_channel' => 'nullable|string|max:50',
         ]);
 
         try {
@@ -95,19 +80,22 @@ class CheckoutController extends Controller
             ]);
         }
 
-        // If payment is already completed (cash method)
+        // If payment is already completed
         if ($transaction->status === 'paid') {
             return redirect()
                 ->route('dashboard')
                 ->with('success', 'Pembelian berhasil! Kursus sudah dapat diakses.');
         }
 
-        // If Tripay payment with payment URL, redirect directly to Tripay payment page
-        if ($transaction->payment_method === 'tripay' && $transaction->payment_url) {
-            return redirect()->away($transaction->payment_url);
+        // If Duitku payment with payment URL, redirect to intermediate page that will redirect to Duitku
+        if ($transaction->payment_method === 'duitku' && $transaction->payment_url) {
+            return Inertia::render('front/checkout/duitku-redirect', [
+                'paymentUrl' => $transaction->payment_url,
+                'transaction' => $transaction,
+            ]);
         }
 
-        // Fallback to transaction detail page
+        // For cash payment or other pending transactions, redirect to transaction detail page
         return redirect()
             ->route('user.transactions.show', ['transaction' => $transaction->id])
             ->with('info', 'Transaksi berhasil dibuat. Silakan selesaikan pembayaran.');

@@ -18,7 +18,7 @@ const ReviewCard = ({ review }: { review: Review }) => {
     return (
         <div className="relative w-[350px] overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             {/* Quote Icon */}
-            <div className="mb-4 inline-flex rounded-lg bg-blue-50 p-2 text-blue-600">
+            <div className="mb-4 inline-flex rounded-lg bg-blue-50 p-2 text-[#7EAD1F]">
                 <Quote className="h-5 w-5" />
             </div>
 
@@ -59,7 +59,7 @@ const ReviewCard = ({ review }: { review: Review }) => {
             </div>
 
             {/* Decorative gradient */}
-            <div className="absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-600/5 to-purple-600/5 blur-2xl" />
+            <div className="absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#7EAD1F]/5 to-purple-600/5 blur-2xl" />
         </div>
     );
 };
@@ -126,7 +126,7 @@ export function TestimonialsMarqueeSection({
                 <div className="mt-12 text-center">
                     <p className="text-slate-600">
                         Bergabunglah dengan{' '}
-                        <span className="font-semibold text-blue-600">
+                        <span className="font-semibold text-[#7EAD1F]">
                             {reviews.length}+ siswa
                         </span>{' '}
                         yang telah memberikan review

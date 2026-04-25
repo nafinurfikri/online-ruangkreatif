@@ -56,7 +56,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                             Lanjutkan perjalanan belajarmu dan raih target pembelajaran hari ini
                         </p>
                     </div>
-                    <Button asChild className="rounded-full bg-[#2547F9] px-5 text-sm font-semibold text-white hover:bg-[#1e3fd4]">
+                    <Button asChild className="rounded-full bg-[#8EBE2C] px-5 text-sm font-semibold text-white hover:bg-[#F8BF08]">
                         <Link href="/kelas">Jelajahi Kelas</Link>
                     </Button>
                 </div>
@@ -74,7 +74,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                                     Belum ada kelas aktif saat ini. Pilih kelas yang sesuai dengan minatmu dan mulai belajar bersama mentor berpengalaman.
                                 </p>
                             </div>
-                            <Button asChild className="mt-2 rounded-full bg-[#2547F9] px-6 text-white hover:bg-[#1e3fd4]">
+                            <Button asChild className="mt-2 rounded-full bg-[#8EBE2C] px-6 text-white hover:bg-[#F8BF08]">
                                 <Link href="/kelas">Cari Kelas</Link>
                             </Button>
                         </CardContent>
@@ -116,7 +116,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                             <Card className="border-amber-200 bg-gradient-to-br from-amber-50 to-amber-100/50">
                                 <CardContent className="flex items-center gap-4 p-5">
                                     <div className="rounded-full bg-amber-100 p-3">
-                                        <GraduationCap className="h-6 w-6 text-amber-700" />
+                                        <GraduationCap className="h-6 w-6 text-[1B211A]" />
                                     </div>
                                     <div className="flex flex-col gap-1">
                                         <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
@@ -177,7 +177,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                                                 <div className="flex items-center gap-3">
                                                     <div className="h-2 w-48 overflow-hidden rounded-full bg-slate-200">
                                                         <div
-                                                            className="h-full rounded-full bg-[#2547F9] transition-all"
+                                                            className="h-full rounded-full bg-[#8EBE2C] transition-all"
                                                             style={{ width: `${clampProgress(recentCourse.progress)}%` }}
                                                         />
                                                     </div>
@@ -190,7 +190,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                                         <Button
                                             asChild
                                             size="lg"
-                                            className="rounded-full bg-[#2547F9] px-6 text-white hover:bg-[#1e3fd4]"
+                                            className="rounded-full bg-[#8EBE2C] px-6 text-white hover:bg-[#F8BF08]"
                                         >
                                             <Link href={`/dashboard/learn/${recentCourse.course.slug}`} prefetch>
                                                 <PlayCircle className="mr-2 h-5 w-5" />
@@ -256,7 +256,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                                                     </div>
                                                     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
                                                         <div
-                                                            className="h-full rounded-full bg-[#2547F9] transition-all"
+                                                            className="h-full rounded-full bg-[#8EBE2C] transition-all"
                                                             style={{ width: `${clampProgress(enrollment.progress)}%` }}
                                                         />
                                                     </div>
@@ -270,7 +270,7 @@ export default function LearnPage({ enrollments, recentCourse }: LearnPageProps)
                                                 <Button
                                                     asChild
                                                     size="sm"
-                                                    className="w-full rounded-full bg-[#2547F9] text-white hover:bg-[#1e3fd4]"
+                                                    className="w-full rounded-full bg-[#8EBE2C] text-white hover:bg-[#F8BF08]"
                                                 >
                                                     <Link href={`/dashboard/learn/${enrollment.course.slug}`} prefetch>
                                                         Buka Kelas

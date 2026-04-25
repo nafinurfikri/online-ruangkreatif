@@ -64,7 +64,7 @@ export default function CourseCatalogPage({ courses, meta, filters, options }: C
                                     variant="outline"
                                     disabled={!canPrev}
                                     onClick={() => goToPage(meta.currentPage - 1)}
-                                    className="rounded-full border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                                    className="rounded-full border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-[#F8BF08]"
                                 >
                                     Sebelumnya
                                 </Button>
@@ -72,7 +72,7 @@ export default function CourseCatalogPage({ courses, meta, filters, options }: C
                                     variant="outline"
                                     disabled={!canNext}
                                     onClick={() => goToPage(meta.currentPage + 1)}
-                                    className="rounded-full border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                                    className="rounded-full border-slate-200 text-slate-600 hover:bg-blue-50 hover:text-[#F8BF08]"
                                 >
                                     Selanjutnya
                                 </Button>

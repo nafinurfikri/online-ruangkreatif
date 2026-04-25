@@ -43,7 +43,7 @@ export default function RegisterPage() {
                 <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-start lg:px-8">
                     <section className="flex-1 rounded-[32px] bg-white p-6 shadow-xl ring-1 ring-slate-100 sm:p-8 lg:p-10">
                         <div className="mb-8 space-y-2 text-center lg:text-left">
-                            <Badge className="rounded-full bg-blue-50 px-4 py-1 text-sm font-semibold text-blue-600">
+                            <Badge className="rounded-full bg-blue-50 px-4 py-1 text-sm font-semibold text-[#7EAD1F]">
                                 Ayo bergabung
                             </Badge>
                             <h2 className="text-2xl font-semibold text-slate-900 sm:text-3xl">
@@ -160,7 +160,7 @@ export default function RegisterPage() {
 
                             <Button
                                 type="submit"
-                                className="h-11 w-full rounded-full bg-blue-600 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-600/90"
+                                className="h-11 w-full rounded-full bg-[#7EAD1F] text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-[#7EAD1F]/90"
                                 disabled={form.processing}
                             >
                                 {form.processing ? 'Mendaftar...' : 'Daftar Sekarang'}
@@ -170,7 +170,7 @@ export default function RegisterPage() {
                                 Sudah punya akun?{' '}
                                 <Link
                                     href="/login"
-                                    className="font-semibold text-blue-600 hover:text-blue-700"
+                                    className="font-semibold text-[#7EAD1F] hover:text-[#F8BF08]"
                                 >
                                     Masuk di sini
                                 </Link>
@@ -182,28 +182,28 @@ export default function RegisterPage() {
                         <h3 className="text-xl font-semibold text-blue-800">
                             Manfaat Bergabung
                         </h3>
-                        <p className="mt-2 text-sm text-blue-700">
+                        <p className="mt-2 text-sm text-[#F8BF08]">
                             Dengan membuat akun, Anda akan mendapatkan pengalaman yang
                             lebih personal dan akses ke berbagai fitur menarik.
                         </p>
 
-                        <ul className="mt-6 space-y-4 text-sm text-blue-700">
+                        <ul className="mt-6 space-y-4 text-sm text-[#F8BF08]">
                             {benefits.map((benefit) => (
                                 <li
                                     key={benefit}
                                     className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-white/70 px-4 py-3 shadow-sm"
                                 >
-                                    <CheckCircle className="h-5 w-5 text-blue-600" />
+                                    <CheckCircle className="h-5 w-5 text-[#7EAD1F]" />
                                     <span>{benefit}</span>
                                 </li>
                             ))}
                         </ul>
 
                         <div className="mt-8 rounded-3xl border border-blue-100 bg-white/80 p-5 shadow-inner">
-                            <h4 className="text-sm font-semibold text-blue-700">
+                            <h4 className="text-sm font-semibold text-[#F8BF08]">
                                 Tips membuat kata sandi kuat
                             </h4>
-                            <p className="mt-2 text-xs text-blue-600">
+                            <p className="mt-2 text-xs text-[#7EAD1F]">
                                 Gunakan kombinasi huruf besar, huruf kecil, angka, dan
                                 simbol. Hindari informasi yang mudah ditebak.
                             </p>

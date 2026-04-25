@@ -176,14 +176,14 @@ export default function MentorEarningsShow({ mentor, transactions, summary }: Pr
                     <Card className="border-blue-200 bg-blue-50">
                         <CardContent className="p-4">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#7EAD1F]">
                                     <ShoppingCart className="h-5 w-5 text-white" />
                                 </div>
                                 <div className="flex-1">
                                     <p className="text-xs font-medium uppercase tracking-wide text-blue-900/80">
                                         Total Transaksi
                                     </p>
-                                    <p className="text-2xl font-bold text-blue-600">
+                                    <p className="text-2xl font-bold text-[#7EAD1F]">
                                         {summary.total_transactions.toLocaleString('id-ID')}
                                     </p>
                                 </div>
@@ -234,7 +234,7 @@ export default function MentorEarningsShow({ mentor, transactions, summary }: Pr
                                     <DollarSign className="h-5 w-5 text-white" />
                                 </div>
                                 <div className="flex-1">
-                                    <p className="text-xs font-medium uppercase tracking-wide text-amber-900/80">
+                                    <p className="text-xs font-medium uppercase tracking-wide text-[1B211A]/80">
                                         Fee Platform
                                     </p>
                                     <p className="text-xl font-bold text-amber-600">

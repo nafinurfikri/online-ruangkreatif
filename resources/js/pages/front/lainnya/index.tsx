@@ -75,7 +75,7 @@ export default function index() {
                                 className="group flex items-center justify-between border-b border-gray-100 px-6 py-5 transition-all last:border-b-0 hover:bg-blue-50"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-biru transition-all group-hover:from-biru group-hover:to-blue-600 group-hover:text-white group-hover:shadow-md">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-biru transition-all group-hover:from-biru group-hover:to-[#7EAD1F] group-hover:text-white group-hover:shadow-md">
                                         <item.icon className="h-5 w-5" />
                                     </div>
                                     <span className="text-base font-medium text-gray-800 transition-colors group-hover:text-biru">

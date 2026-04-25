@@ -100,7 +100,7 @@ class KebijakanPrivasiSeeder extends Seeder
 <p>Jika Anda memiliki pertanyaan tentang kebijakan privasi ini atau ingin menggunakan hak Anda, silakan hubungi kami melalui:</p>
 <ul>
     <li>Email: privacy@platformkursus.com</li>
-    <li>Telepon: +62 21 1234 5678</li>
+    <li>Telepon: +62 851 8060 0560</li>
     <li>Alamat: Jakarta, Indonesia</li>
 </ul>
 

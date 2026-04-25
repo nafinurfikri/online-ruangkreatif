@@ -53,7 +53,7 @@ export default function QuizResultPage({
 
     const getGrade = (percent: number) => {
         if (percent >= 90) return { grade: 'A', color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-600' };
-        if (percent >= 80) return { grade: 'B+', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-600' };
+        if (percent >= 80) return { grade: 'B+', color: 'text-[#7EAD1F]', bg: 'bg-blue-50', border: 'border-[#7EAD1F]' };
         if (percent >= 70) return { grade: 'B', color: 'text-indigo-600', bg: 'bg-indigo-50', border: 'border-indigo-600' };
         if (percent >= 60) return { grade: 'C', color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-600' };
         return { grade: 'D', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-600' };
@@ -186,7 +186,7 @@ export default function QuizResultPage({
                                             <div className="rounded-xl border border-slate-200 bg-white p-4">
                                                 <div className="flex items-center gap-3">
                                                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100">
-                                                        <Award className="h-5 w-5 text-blue-600" />
+                                                        <Award className="h-5 w-5 text-[#7EAD1F]" />
                                                     </div>
                                                     <div>
                                                         <p className="text-xs font-medium text-slate-600">
@@ -263,7 +263,7 @@ export default function QuizResultPage({
                                             <div className="space-y-3">
                                                 {maxAttemptsReached && (
                                                     <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-center">
-                                                        <p className="text-sm font-medium text-amber-900">
+                                                        <p className="text-sm font-medium text-[1B211A]">
                                                             Anda telah mencapai batas maksimal 3x percobaan
                                                         </p>
                                                     </div>
@@ -306,7 +306,7 @@ export default function QuizResultPage({
                                                     key={attemptItem.attempt_number}
                                                     className={`flex items-center justify-between gap-3 rounded-xl border-2 p-4 transition-all ${
                                                         isCurrent
-                                                            ? 'border-blue-600 bg-blue-50'
+                                                            ? 'border-[#7EAD1F] bg-blue-50'
                                                             : 'border-slate-200 bg-white'
                                                     }`}
                                                 >

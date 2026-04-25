@@ -160,7 +160,7 @@ export default function CheckCertificatePage({ settings }: CertificateCheckPageP
 
                                 {/* Content */}
                                 <div className="relative z-10 space-y-4">
-                                    <Badge className="w-fit border-blue-200 bg-white/80 text-blue-700 shadow-sm backdrop-blur-sm">
+                                    <Badge className="w-fit border-blue-200 bg-white/80 text-[#F8BF08] shadow-sm backdrop-blur-sm">
                                         <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide">
                                             <GraduationCap className="h-3.5 w-3.5" />
                                             Verifikasi Resmi {organization}
@@ -193,7 +193,7 @@ export default function CheckCertificatePage({ settings }: CertificateCheckPageP
                                 </div>
                                 <Button
                                     type="submit"
-                                    className="h-14 w-full rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 text-base font-bold tracking-wide shadow-lg shadow-blue-500/25 transition-all duration-200 hover:shadow-xl hover:shadow-blue-500/30 disabled:opacity-60 sm:text-lg"
+                                    className="h-14 w-full rounded-2xl bg-gradient-to-r from-[#7EAD1F] to-indigo-600 px-8 text-base font-bold tracking-wide shadow-lg shadow-blue-500/25 transition-all duration-200 hover:shadow-xl hover:shadow-blue-500/30 disabled:opacity-60 sm:text-lg"
                                     disabled={isLoading}
                                 >
                                     {isLoading ? (
@@ -273,9 +273,9 @@ export default function CheckCertificatePage({ settings }: CertificateCheckPageP
                                     <div className="relative">
                                         <div className="mb-2 flex items-center gap-2">
                                             <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-blue-100">
-                                                <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+                                                <Sparkles className="h-3.5 w-3.5 text-[#7EAD1F]" />
                                             </div>
-                                            <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">Tips cepat</p>
+                                            <p className="text-xs font-semibold uppercase tracking-wide text-[#7EAD1F]">Tips cepat</p>
                                         </div>
                                         <p className="text-sm leading-relaxed text-slate-600">
                                             Gunakan fitur copy pada sertifikat digital agar kode yang dimasukkan tidak salah ketik.

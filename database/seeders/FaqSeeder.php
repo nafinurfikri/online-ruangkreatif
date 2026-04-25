@@ -24,7 +24,7 @@ class FaqSeeder extends Seeder
             ],
             [
                 'question' => 'Bagaimana jika saya membutuhkan bantuan teknis?',
-                'answer' => '<p>Tim support kami siap membantu melalui email <strong>support@example.com</strong> atau WhatsApp di <strong>0812-3456-7890</strong>.</p>',
+                'answer' => '<p>Tim support kami siap membantu melalui email <strong>support@example.com</strong> atau WhatsApp di <strong>0851-8060-0560</strong>.</p>',
             ],
             [
                 'question' => 'Apakah saya bisa belajar menggunakan perangkat mobile?',

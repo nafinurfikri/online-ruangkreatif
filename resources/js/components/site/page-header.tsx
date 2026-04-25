@@ -8,7 +8,7 @@ export function PageHeader({ title, description }: PageHeaderProps) {
         <section
             className="relative w-full overflow-hidden"
             style={{
-                background: 'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                background: 'linear-gradient(135deg, #8EBE2C 0%, #F8BF08 100%)',
             }}
         >
             {/* X Pattern Background */}

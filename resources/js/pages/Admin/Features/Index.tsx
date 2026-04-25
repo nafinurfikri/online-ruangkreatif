@@ -354,7 +354,7 @@ export default function FeaturesIndex({ features }: Props) {
                                         href="https://lucide.dev/icons"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-600 hover:underline"
+                                        className="text-[#7EAD1F] hover:underline"
                                     >
                                         lucide.dev/icons
                                     </a>
@@ -470,7 +470,7 @@ export default function FeaturesIndex({ features }: Props) {
                                         href="https://lucide.dev/icons"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-blue-600 hover:underline"
+                                        className="text-[#7EAD1F] hover:underline"
                                     >
                                         lucide.dev/icons
                                     </a>

@@ -15,7 +15,7 @@ export function ProgressSummaryCard({
     new Intl.NumberFormat('id-ID').format(value);
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 p-4 text-white shadow">
+    <div className="rounded-2xl bg-gradient-to-br from-blue-500 to-[#F8BF08] p-4 text-white shadow">
       <p className="text-xs/4 opacity-90">Statistik Platform</p>
       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
         <div className="rounded-xl bg-white/10 p-3">

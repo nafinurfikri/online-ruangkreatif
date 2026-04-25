@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan:*)",
+      "Bash(npm install:*)",
+      "Bash(npx shadcn@latest add:*)",
+      "Bash(chmod:*)",
+      "Bash(npm run build:*)",
+      "Bash(composer require:*)",
+      "Bash(mysql:*)",
+      "Bash(curl:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(composer dump-autoload:*)",
+      "Bash(composer run:*)",
+      "Bash(ls:*)",
+      "Bash(php:*)",
+      "Bash(python3:*)",
+      "Bash(lsof:*)",
+      "Bash(kill:*)",
+      "Bash(npm run dev:*)",
+      "Bash(test:*)",
+      "Bash(xargs:*)",
+      "WebFetch(domain:docs.duitku.com)",
+      "WebSearch"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

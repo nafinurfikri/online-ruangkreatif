@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Application\Enrollments\Services\EnrollmentService;
 use App\Models\Transaction;
 use App\Notifications\PaymentFailedNotification;
-use App\Services\TripayService;
+use App\Services\DuitkuService;
 use App\Services\WhatsAppNotificationService;
 use App\Notifications\PaymentPaidNotification;
 use Illuminate\Http\Request;
@@ -13,14 +13,14 @@ use Inertia\Inertia;
 
 class TransactionController extends Controller
 {
-    protected $tripayService;
+    protected $duitkuService;
 
     public function __construct(
-        TripayService $tripayService,
+        DuitkuService $duitkuService,
         protected EnrollmentService $enrollmentService,
         protected WhatsAppNotificationService $whatsappNotificationService,
     ) {
-        $this->tripayService = $tripayService;
+        $this->duitkuService = $duitkuService;
     }
 
     // Admin: View all transactions
@@ -99,37 +99,37 @@ class TransactionController extends Controller
         return back()->with('success', 'Transaksi berhasil di-reject!');
     }
 
-    // Webhook Callback dari Tripay
-    public function callback(Request $request)
+    // Webhook Callback dari Duitku
+    public function duitkuCallback(Request $request)
     {
-        $callbackSignature = $request->server('HTTP_X_CALLBACK_SIGNATURE');
-        $json = $request->getContent();
+        $merchantOrderId = $request->input('merchantOrderId');
+        $amount = $request->input('amount');
+        $signature = $request->input('signature');
 
-        if (!$this->tripayService->validateCallbackSignature($callbackSignature, $json)) {
+        if (!$this->duitkuService->validateCallbackSignature($merchantOrderId, $amount, $signature)) {
             return response()->json(['success' => false, 'message' => 'Invalid signature'], 400);
         }
 
-        $data = json_decode($json, true);
-
-        $transaction = Transaction::where('tripay_reference', $data['reference'])->first();
+        $transaction = Transaction::where('duitku_merchant_order_id', $merchantOrderId)->first();
 
         if (!$transaction) {
             return response()->json(['success' => false, 'message' => 'Transaction not found'], 404);
         }
 
         $wasPaid = $transaction->isPaid();
-        $previousStatus = $transaction->status;
+        $resultCode = $request->input('resultCode');
 
         $updatePayload = [
-            'metadata' => $data,
+            'metadata' => array_merge($transaction->metadata ?? [], [
+                'duitku_callback' => $request->all(),
+            ]),
         ];
 
-        if ($data['status'] === 'PAID' && !$wasPaid) {
+        // SUCCESS: 00, PENDING: 01, FAILED: 02
+        if ($resultCode === '00' && !$wasPaid) {
             $updatePayload['status'] = 'paid';
             $updatePayload['paid_at'] = now();
-        } elseif ($data['status'] === 'EXPIRED') {
-            $updatePayload['status'] = 'expired';
-        } elseif ($data['status'] === 'FAILED') {
+        } elseif ($resultCode === '02') {
             $updatePayload['status'] = 'failed';
         }
 
@@ -138,21 +138,18 @@ class TransactionController extends Controller
         // Reload relations for notifications
         $transaction->loadMissing(['user', 'kelas']);
 
-        if ($data['status'] === 'PAID' && !$wasPaid) {
+        if ($resultCode === '00' && !$wasPaid) {
             $this->autoEnrollIfEligible($transaction);
             $this->whatsappNotificationService->sendClassPurchaseNotification($transaction);
 
-             // Notify user via email about successful payment
-             if ($transaction->user && config('mail.notifications.payment_success_enabled', true)) {
-                 $transaction->user->notify(new PaymentPaidNotification($transaction));
-             }
-        } elseif (in_array($data['status'], ['EXPIRED', 'FAILED'], true) && $transaction->user && $previousStatus !== strtolower($data['status'])) {
-            // Notify user about failed / expired payment
+            // Notify user via email about successful payment
+            if ($transaction->user && config('mail.notifications.payment_success_enabled', true)) {
+                $transaction->user->notify(new PaymentPaidNotification($transaction));
+            }
+        } elseif ($resultCode === '02' && $transaction->user) {
+            // Notify user about failed payment
             if (config('mail.notifications.payment_failed_enabled', true)) {
-                $reason = $data['status'] === 'EXPIRED'
-                    ? 'Pembayaran melewati batas waktu yang ditentukan.'
-                    : 'Pembayaran tidak berhasil diproses oleh penyedia pembayaran.';
-
+                $reason = 'Pembayaran tidak berhasil diproses oleh penyedia pembayaran.';
                 $transaction->user->notify(new PaymentFailedNotification($transaction, $reason));
             }
         }

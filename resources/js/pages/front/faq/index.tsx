@@ -111,7 +111,7 @@ export default function Index({ faqs = [] }: Props) {
                                             >
                                                 <AccordionTrigger className="px-6 py-5 text-left text-base font-semibold text-slate-900 sm:text-lg">
                                                     <div className="flex items-start gap-3">
-                                                        <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                                                        <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#7EAD1F]" />
                                                         <span>
                                                             {faq.question}
                                                         </span>
@@ -170,7 +170,7 @@ export default function Index({ faqs = [] }: Props) {
                                 </p>
                                 <div className="space-y-4">
                                     <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-4 transition-colors hover:bg-slate-100">
-                                        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                                        <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#7EAD1F]" />
                                         <div className="min-w-0 flex-1">
                                             <h4 className="mb-1 text-sm font-medium text-slate-900">
                                                 Email Support
@@ -181,7 +181,7 @@ export default function Index({ faqs = [] }: Props) {
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-4 transition-colors hover:bg-slate-100">
-                                        <Phone className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                                        <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#7EAD1F]" />
                                         <div className="min-w-0 flex-1">
                                             <h4 className="mb-1 text-sm font-medium text-slate-900">
                                                 Telepon
@@ -192,7 +192,7 @@ export default function Index({ faqs = [] }: Props) {
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-4 transition-colors hover:bg-slate-100">
-                                        <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                                        <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#7EAD1F]" />
                                         <div className="min-w-0 flex-1">
                                             <h4 className="mb-1 text-sm font-medium text-slate-900">
                                                 Live Chat

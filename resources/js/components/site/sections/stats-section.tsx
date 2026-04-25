@@ -33,7 +33,7 @@ export function StatsSection({ stats }: StatsSectionProps) {
                                 }}
                                 className="group relative overflow-hidden rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-purple-600/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                                <div className="absolute inset-0 bg-gradient-to-br from-[#7EAD1F]/5 to-purple-600/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                                 <div className="relative">
                                     <motion.div
                                         initial={{ scale: 0 }}
@@ -45,7 +45,7 @@ export function StatsSection({ stats }: StatsSectionProps) {
                                             type: "spring",
                                             stiffness: 200
                                         }}
-                                        className="mb-4 inline-flex rounded-xl bg-blue-100 p-3 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white"
+                                        className="mb-4 inline-flex rounded-xl bg-[#F8BF08] p-3 text-[#7EAD1F] transition-colors group-hover:bg-[#7EAD1F] group-hover:text-white"
                                     >
                                         <Icon className="h-6 w-6" />
                                     </motion.div>
@@ -68,7 +68,7 @@ export function StatsSection({ stats }: StatsSectionProps) {
                                         {stat.description}
                                     </div>
                                 </div>
-                                <div className="absolute -right-4 -bottom-4 h-24 w-24 rounded-full bg-blue-600/5 transition-all duration-300 group-hover:scale-150" />
+                                <div className="absolute -right-4 -bottom-4 h-24 w-24 rounded-full bg-[#7EAD1F]/5 transition-all duration-300 group-hover:scale-150" />
                             </motion.div>
                         );
                     })}

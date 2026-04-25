@@ -67,9 +67,9 @@ export default function Dashboard({ enrollments, transactions, stats }: Dashboar
                     ].map((item) => (
                         <div
                             key={item.title}
-                            className="rounded-3xl border border-[#2547F9]/20 bg-gradient-to-br from-[#2547F9]/10 to-white p-6 shadow-sm"
+                            className="rounded-3xl border border-[#8EBE2C]/20 bg-gradient-to-br from-[#8EBE2C]/10 to-white p-6 shadow-sm"
                         >
-                            <p className="text-xs font-semibold uppercase tracking-wide text-[#2547F9]">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-[#8EBE2C]">
                                 {item.title}
                             </p>
                             <p className="mt-3 text-3xl font-semibold text-slate-900">{item.value}</p>
@@ -111,7 +111,7 @@ export default function Dashboard({ enrollments, transactions, stats }: Dashboar
                                             </div>
                                             <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200">
                                                 <div
-                                                    className="h-full rounded-full bg-[#2547F9] transition-all"
+                                                    className="h-full rounded-full bg-[#8EBE2C] transition-all"
                                                     style={{ width: `${enrollment.progress ?? 0}%` }}
                                                 />
                                             </div>

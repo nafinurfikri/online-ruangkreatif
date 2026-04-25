@@ -5,7 +5,7 @@ import { Link } from '@inertiajs/react';
 
 export function CTASection() {
     return (
-        <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-purple-700 py-16 lg:py-24">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#7EAD1F] via-[#F8BF08] to-[#8EBE2C] py-16 lg:py-24">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10">
                 <div
@@ -82,7 +82,7 @@ export function CTASection() {
                         <Button
                             asChild
                             size="lg"
-                            className="group rounded-full bg-white text-blue-600 shadow-xl transition-all hover:scale-105 hover:bg-white hover:shadow-2xl"
+                            className="group rounded-full bg-white text-[#7EAD1F] shadow-xl transition-all hover:scale-105 hover:bg-white hover:shadow-2xl"
                         >
                             <Link href="/daftar">
                                 Daftar Sekarang Gratis
@@ -93,7 +93,7 @@ export function CTASection() {
                             asChild
                             size="lg"
                             variant="outline"
-                            className="rounded-full border-2 border-white bg-transparent text-white transition-all hover:bg-white hover:text-blue-600"
+                            className="rounded-full border-2 border-white bg-transparent text-white transition-all hover:bg-white hover:text-[#7EAD1F]"
                         >
                             <Link href="/kelas">Lihat Semua Kelas</Link>
                         </Button>

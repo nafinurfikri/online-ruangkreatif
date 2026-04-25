@@ -339,6 +339,15 @@ export default function KelasIndex({
                         <Button
                             size="sm"
                             asChild
+                            className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]"
+                        >
+                            <Link href={`${basePath}/${row.original.id}`}>
+                                <Eye className="h-4 w-4" /> Detail
+                            </Link>
+                        </Button>
+                        <Button
+                            size="sm"
+                            asChild
                             className="bg-amber-500 text-white hover:bg-amber-600"
                         >
                             <Link href={`${basePath}/${row.original.id}/edit`}>
@@ -384,7 +393,7 @@ export default function KelasIndex({
                         <Button
                             size="sm"
                             asChild
-                            className="bg-blue-600 text-white hover:bg-blue-700"
+                            className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]"
                         >
                             <Link href={`${basePath}/${row.original.id}`}>
                                 <Eye className="h-4 w-4" /> Detail
@@ -399,7 +408,7 @@ export default function KelasIndex({
                 header: 'Detail',
                 enableSorting: false,
                 cell: ({ row }) => (
-                    <Button size="sm" asChild className="bg-blue-600 text-white hover:bg-blue-700">
+                    <Button size="sm" asChild className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]">
                         <Link href={`${basePath}/${row.original.id}`}>
                             <Eye className="h-4 w-4" /> Detail
                         </Link>

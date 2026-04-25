@@ -223,13 +223,13 @@ export default function Register() {
                         disabled={processing}
                         data-test="register-user-button"
                         style={{
-                            backgroundColor: '#2547F9',
+                            backgroundColor: '#8EBE2C',
                         }}
                         onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = '#1e3fd4';
+                            e.currentTarget.style.backgroundColor = '#F8BF08';
                         }}
                         onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor = '#2547F9';
+                            e.currentTarget.style.backgroundColor = '#8EBE2C';
                         }}
                     >
                         {processing && <Spinner />}
@@ -242,7 +242,7 @@ export default function Register() {
                     <TextLink
                         href={login()}
                         tabIndex={8}
-                        style={{ color: '#2547F9' }}
+                        style={{ color: '#8EBE2C' }}
                     >
                         Log in
                     </TextLink>

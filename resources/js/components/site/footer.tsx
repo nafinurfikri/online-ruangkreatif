@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import type { CSSProperties, ElementType } from 'react';
 
-const PRIMARY_HEX = '#2547F9';
-const PRIMARY_DARK = '#1E3FD4';
+const PRIMARY_HEX = '#8EBE2C';
+const PRIMARY_DARK = '#F8BF08';
 const PRIMARY_CHIP_BG = '#E8EDFF';
 const PRIMARY_CHIP_BORDER = '#D5DEFF';
 const PRIMARY_GRADIENT_FROM = '#F9FAFF';
@@ -67,7 +67,7 @@ const FooterLogo = ({
             <img
                 src={logo}
                 alt={siteName || 'Logo'}
-                className="h-16 w-32 object-cover"
+                className="h-16 w-60 object-cover"
             />
         </div>
     );
@@ -305,7 +305,7 @@ const CTACard = () => (
         className="space-y-3 rounded-2xl p-6"
         style={{
             background: `linear-gradient(135deg, ${CTA_GRADIENT_FROM} 0%, ${CTA_GRADIENT_TO} 100%)`,
-            boxShadow: '0 20px 40px rgba(37, 71, 249, 0.1)',
+            boxShadow: '0 20px 40px #8EBE2C',
         }}
     >
         <h5 className="font-poppins text-base font-bold text-slate-900">
@@ -316,7 +316,7 @@ const CTACard = () => (
         </p>
         <Button
             asChild
-            className="font-poppins w-full rounded-lg font-semibold text-white transition-all hover:bg-[#1E3FD4]"
+            className="font-poppins w-full rounded-lg font-semibold text-white transition-all hover:bg-[#F8BF08]"
             style={{
                 backgroundColor: PRIMARY_HEX,
                 boxShadow: '0 12px 30px rgba(37, 71, 249, 0.18)',
@@ -373,7 +373,7 @@ export function Footer() {
         <footer className="relative w-full" style={footerStyle}>
             {/* Decorative Background Pattern */}
             <div className="absolute inset-0 overflow-hidden opacity-35">
-                <div className="absolute top-0 left-1/4 h-64 w-64 rounded-full bg-[#2547F9]/25 blur-3xl" />
+                <div className="absolute top-0 left-1/4 h-64 w-64 rounded-full bg-[#8EBE2C]/25 blur-3xl" />
                 <div className="absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-[#9fb7ff]/25 blur-3xl" />
             </div>
 

@@ -4,7 +4,7 @@ import type { PageProps } from '@/types';
 
 export default function AppLogo() {
     const { settings } = usePage<PageProps>().props;
-    const siteName = settings?.site_name || 'Laravel Starter Kit';
+    const siteName = settings?.site_name || 'ruangkreatif Online';
     const siteLogo = settings?.logo;
 
     return (

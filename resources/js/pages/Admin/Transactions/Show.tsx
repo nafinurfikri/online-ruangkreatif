@@ -294,7 +294,7 @@ export default function Show({ transaction }: Props) {
                                                 href={transaction.payment_url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-sm text-blue-600 hover:underline break-all"
+                                                className="text-sm text-[#7EAD1F] hover:underline break-all"
                                             >
                                                 {transaction.payment_url}
                                             </a>

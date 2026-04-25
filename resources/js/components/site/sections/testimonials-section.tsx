@@ -50,7 +50,7 @@ export function TestimonialsSection() {
                             className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                         >
                             {/* Quote Icon */}
-                            <div className="mb-4 inline-flex rounded-lg bg-blue-50 p-2 text-blue-600">
+                            <div className="mb-4 inline-flex rounded-lg bg-blue-50 p-2 text-[#7EAD1F]">
                                 <Quote className="h-5 w-5" />
                             </div>
 
@@ -87,7 +87,7 @@ export function TestimonialsSection() {
                             </div>
 
                             {/* Decorative gradient */}
-                            <div className="absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-gradient-to-br from-blue-600/10 to-purple-600/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
+                            <div className="absolute -right-8 -bottom-8 h-32 w-32 rounded-full bg-gradient-to-br from-[#7EAD1F]/10 to-purple-600/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
                         </div>
                     ))}
                 </div>

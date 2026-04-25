@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/react';
 
 export function Hero() {
     return (
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 px-6 py-16 text-white">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7EAD1F] via-sky-500 to-cyan-400 px-6 py-16 text-white">
             <div className="mx-auto flex max-w-5xl flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
                 <div className="max-w-2xl space-y-4">
                     <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-sm font-medium">

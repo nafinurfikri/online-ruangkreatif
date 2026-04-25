@@ -141,7 +141,7 @@ export default function DiscussionPage({ course, discussions }: DiscussionPagePr
                             <Card className="border border-slate-200/80 shadow-sm">
                                 <CardHeader className="border-b bg-slate-50/70">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-[#7EAD1F]">
                                             <MessageCircle className="h-5 w-5" />
                                         </div>
                                         <div>

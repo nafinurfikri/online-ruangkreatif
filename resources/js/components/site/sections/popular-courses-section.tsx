@@ -31,8 +31,8 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                 transition={{ duration: 2, repeat: Infinity, repeatType: "reverse" }}
                 className="absolute left-10 top-20 hidden lg:block"
             >
-                <div className="rounded-2xl p-3 backdrop-blur-sm" style={{ background: 'linear-gradient(to right, rgba(37, 71, 249, 0.1), rgba(30, 63, 212, 0.1))' }}>
-                    <Sparkles className="h-6 w-6" style={{ color: '#2547F9' }} />
+                <div className="rounded-2xl p-3 backdrop-blur-sm" style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}>
+                    <Sparkles className="h-6 w-6" style={{ color: '#8EBE2C' }} />
                 </div>
             </motion.div>
 
@@ -42,8 +42,8 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                 transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse", delay: 0.5 }}
                 className="absolute right-16 top-32 hidden lg:block"
             >
-                <div className="rounded-2xl p-3 backdrop-blur-sm" style={{ background: 'linear-gradient(to right, rgba(37, 71, 249, 0.1), rgba(30, 63, 212, 0.1))' }}>
-                    <TrendingUp className="h-6 w-6" style={{ color: '#1e3fd4' }} />
+                <div className="rounded-2xl p-3 backdrop-blur-sm" style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}>
+                    <TrendingUp className="h-6 w-6" style={{ color: '#F8BF08' }} />
                 </div>
             </motion.div>
 
@@ -65,7 +65,7 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                             transition={{ duration: 0.5, delay: 0.2 }}
                             className="inline-flex"
                         >
-                            <Badge className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white shadow-lg" style={{ background: 'linear-gradient(to right, #2547F9, #1e3fd4)', boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.3), 0 4px 6px -2px rgba(37, 71, 249, 0.05)' }}>
+                            <Badge className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white shadow-lg" style={{ background: 'linear-gradient(to right, #8EBE2C, #F8BF08)', boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.3), 0 4px 6px -2px rgba(37, 71, 249, 0.05)' }}>
                                 <Sparkles className="h-3.5 w-3.5" />
                                 Pilihan terbaik
                             </Badge>
@@ -75,7 +75,7 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                         <h2 className="text-3xl font-bold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
                             Kelas unggulan untuk kamu
                             <br className="hidden sm:block" />
-                            <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, #2547F9, #1e3fd4)' }}>
+                            <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, #8EBE2C, #F8BF08)' }}>
                                 {' '}mulai sekarang
                             </span>
                         </h2>
@@ -83,7 +83,7 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                         {/* Enhanced Description */}
                         <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-600 lg:mx-0 lg:text-lg lg:leading-relaxed">
                             Pilih kelas populer yang sudah dipercaya{' '}
-                            <span className="font-semibold text-blue-600">ribuan siswa</span>{' '}
+                            <span className="font-semibold text-[#7EAD1F]">ribuan siswa</span>{' '}
                             dengan mentor expert dan materi up-to-date.
                         </p>
 
@@ -91,7 +91,7 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                         <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
                             <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200">
                                 <div className="h-2 w-2 rounded-full bg-green-500" />
-                                <span className="font-semibold text-blue-600">{courses.length}</span> Kelas Tersedia
+                                <span className="font-semibold text-[#7EAD1F]">{courses.length}</span> Kelas Tersedia
                             </div>
                             <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-200">
                                 <div className="h-2 w-2 rounded-full bg-yellow-500" />
@@ -112,7 +112,7 @@ export function PopularCoursesSection({ courses }: PopularCoursesSectionProps) {
                             size="lg"
                             className="group h-12 rounded-full px-8 text-base font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl"
                             style={{
-                                background: 'linear-gradient(to right, #2547F9, #1e3fd4)',
+                                background: 'linear-gradient(to right, #8EBE2C, #F8BF08)',
                                 boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.3), 0 4px 6px -2px rgba(37, 71, 249, 0.05)'
                             }}
                         >

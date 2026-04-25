@@ -288,7 +288,7 @@ export default function AboutUsPage({ aboutUs, features }: Props) {
                                 <div className="relative overflow-hidden rounded-3xl border border-purple-200 bg-white p-8 shadow-lg transition hover:-translate-y-1 hover:shadow-xl sm:p-10">
                                     <div className="absolute top-0 left-0 h-48 w-48 -translate-x-12 -translate-y-12 rounded-full bg-purple-100 blur-2xl" />
                                     <div className="relative space-y-5">
-                                        <div className="inline-flex rounded-2xl bg-purple-100 p-3 text-purple-700">
+                                        <div className="inline-flex rounded-2xl bg-purple-100 p-3 text-[#8EBE2C]">
                                             <Icons.Sparkles className="h-7 w-7" />
                                         </div>
                                         <h3 className="text-2xl font-semibold text-slate-900">
@@ -300,7 +300,7 @@ export default function AboutUsPage({ aboutUs, features }: Props) {
                                                     key={`${item}-${idx}`}
                                                     className="flex gap-3"
                                                 >
-                                                    <span className="mt-1 flex h-5 w-5 items-center justify-center rounded-full bg-purple-100 text-xs font-semibold text-purple-700">
+                                                    <span className="mt-1 flex h-5 w-5 items-center justify-center rounded-full bg-purple-100 text-xs font-semibold text-[#8EBE2C]">
                                                         {idx + 1}
                                                     </span>
                                                     <span>{item}</span>
@@ -315,7 +315,7 @@ export default function AboutUsPage({ aboutUs, features }: Props) {
                                 <div className="relative overflow-hidden rounded-3xl border border-purple-200 bg-white p-8 shadow-lg transition hover:-translate-y-1 hover:shadow-xl sm:p-10">
                                     <div className="absolute top-0 left-0 h-48 w-48 -translate-x-12 -translate-y-12 rounded-full bg-purple-100 blur-2xl" />
                                     <div className="relative space-y-5">
-                                        <div className="inline-flex rounded-2xl bg-purple-100 p-3 text-purple-700">
+                                        <div className="inline-flex rounded-2xl bg-purple-100 p-3 text-[#8EBE2C]">
                                             <Icons.Sparkles className="h-7 w-7" />
                                         </div>
                                         <h3 className="text-2xl font-semibold text-slate-900">
@@ -389,7 +389,7 @@ export default function AboutUsPage({ aboutUs, features }: Props) {
 
             <section className="bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-indigo-600 to-blue-600 px-8 py-12 text-white shadow-2xl sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between">
+                    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary via-indigo-600 to-[#7EAD1F] px-8 py-12 text-white shadow-2xl sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between">
                         <div className="max-w-2xl space-y-4">
                             <span className="inline-flex items-center rounded-full bg-white/15 px-4 py-1 text-xs font-semibold tracking-wide uppercase">
                                 Mulai Belajar

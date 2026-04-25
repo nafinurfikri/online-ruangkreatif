@@ -24,8 +24,8 @@ const STATUS_STYLES: Record<
         soft: 'border-emerald-200 bg-emerald-50 text-emerald-700',
     },
     pending: {
-        pill: 'border-amber-100 bg-amber-50 text-amber-700',
-        soft: 'border-amber-200 bg-amber-50 text-amber-700',
+        pill: 'border-amber-100 bg-amber-50 text-[1B211A]',
+        soft: 'border-amber-200 bg-amber-50 text-[1B211A]',
     },
     expired: {
         pill: 'border-slate-200 bg-slate-200 text-slate-600',
@@ -46,7 +46,7 @@ export default function TransactionPage({ transactions }: TransactionPageProps) 
                 cell: ({ row }) => (
                     <Link
                         href={route('user.transactions.show', { transaction: row.original.id })}
-                        className="font-semibold text-[#2547F9] hover:underline"
+                        className="font-semibold text-[#8EBE2C] hover:underline"
                         prefetch
                     >
                         {row.original.invoiceNumber}
@@ -66,7 +66,7 @@ export default function TransactionPage({ transactions }: TransactionPageProps) 
                     return (
                         <Link
                             href={`/courses/${course.slug}`}
-                            className="line-clamp-2 text-sm font-medium text-slate-900 transition-colors hover:text-[#2547F9]"
+                            className="line-clamp-2 text-sm font-medium text-slate-900 transition-colors hover:text-[#8EBE2C]"
                             prefetch
                         >
                             {course.title}
@@ -208,7 +208,7 @@ function getStatusSummary(transactions: TransactionSummary[]) {
             title: 'Menunggu Pembayaran',
             value: pending,
             subtitle: 'Transaksi yang masih menunggu pelunasan',
-            className: 'border-amber-200 bg-amber-50 text-amber-700',
+            className: 'border-amber-200 bg-amber-50 text-[1B211A]',
         },
         {
             title: 'Berhasil Dibayar',

@@ -230,9 +230,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 });
 
-// Tripay Webhook Callback (No Auth)
-Route::post('tripay/callback', [\App\Http\Controllers\TransactionController::class, 'callback'])
-    ->name('tripay.callback')
+// Duitku Webhook Callback (No Auth)
+Route::post('duitku/callback', [\App\Http\Controllers\TransactionController::class, 'duitkuCallback'])
+    ->name('duitku.callback')
     ->withoutMiddleware([VerifyCsrfToken::class]);
 
 // Google OAuth Routes

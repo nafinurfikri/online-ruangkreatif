@@ -95,8 +95,8 @@ function CategoryButton({
             onClick={onClick}
             className={`whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium shadow-sm transition ${
                 isActive
-                    ? 'border-blue-600 bg-blue-600 text-white shadow-blue-200'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/80 hover:text-blue-600'
+                    ? 'border-[#7EAD1F] bg-[#7EAD1F] text-white shadow-blue-200'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/80 hover:text-[#7EAD1F]'
             }`}
         >
             {label}
@@ -372,7 +372,7 @@ export default function BlogIndex({
                                     {totalResults > 0 && (
                                         <Badge
                                             variant="secondary"
-                                            className="rounded-full bg-blue-50 px-3 py-1 text-blue-700"
+                                            className="rounded-full bg-blue-50 px-3 py-1 text-[#F8BF08]"
                                         >
                                             {totalResults} artikel tersedia
                                         </Badge>
@@ -380,7 +380,7 @@ export default function BlogIndex({
                                     {resolvedFilters.search && (
                                         <Badge
                                             variant="outline"
-                                            className="rounded-full border-blue-200 px-3 py-1 text-blue-600"
+                                            className="rounded-full border-blue-200 px-3 py-1 text-[#7EAD1F]"
                                         >
                                             Kata kunci: “{resolvedFilters.search}”
                                         </Badge>
@@ -395,7 +395,7 @@ export default function BlogIndex({
                         </div>
 
                         {hasPosts && featuredPost ? (
-                            <article className="group relative mt-10 min-h-[26rem] overflow-hidden rounded-3xl bg-slate-900 text-white shadow-2xl ring-1 ring-slate-900/20 sm:min-h-[32rem] lg:min-h-[36rem]">
+                            <article className="group relative mt-10 min-h-[26rem] overflow-hidden rounded-3xl bg-[#8EBE2C] text-white shadow-2xl ring-1 ring-[#8EBE2C]/20 sm:min-h-[32rem] lg:min-h-[36rem]">
                                 <div className="absolute inset-0">
                                     {featuredPost.image ? (
                                         <img
@@ -404,10 +404,10 @@ export default function BlogIndex({
                                             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                                         />
                                     ) : (
-                                        <div className="h-full w-full bg-gradient-to-br from-blue-700 via-blue-500 to-slate-900" />
+                                        <div className="h-full w-full bg-gradient-to-br from-[#F8BF08] via-[#8EBE2C] to-[#8EBE2C]" />
                                     )}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/80 to-slate-900/30" />
-                                    <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-transparent to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#8EBE2C]/90 via-[#f8c0084d]/80 to-[#f8c0084dc]/30" />
+                                    <div className="absolute inset-0 bg-gradient-to-tr from-[#8EBE2C]/20 via-transparent to-transparent" />
                                 </div>
 
                                 <div className="relative flex h-full flex-col justify-end p-10 pt-20 sm:p-12 sm:pt-24 lg:px-16 lg:pb-16">
@@ -491,7 +491,7 @@ export default function BlogIndex({
                                         <div className="flex flex-1 flex-col p-6">
                                             <div className="mb-3 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-wide text-slate-500">
                                                 {item.category?.name && (
-                                                    <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-600 shadow-inner shadow-blue-100">
+                                                    <span className="rounded-full bg-blue-50 px-3 py-1 text-[#7EAD1F] shadow-inner shadow-blue-100">
                                                         {item.category.name}
                                                     </span>
                                                 )}
@@ -512,7 +512,7 @@ export default function BlogIndex({
                                             )}
                                             <Link
                                                 href={buildPostHref(item.slug)}
-                                                className="mt-6 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50/60 hover:text-blue-700"
+                                                className="mt-6 inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#7EAD1F] transition hover:bg-blue-50/60 hover:text-[#F8BF08]"
                                             >
                                                 Baca selengkapnya
                                                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1" />

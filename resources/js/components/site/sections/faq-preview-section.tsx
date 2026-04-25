@@ -31,7 +31,7 @@ export function FaqPreviewSection({ faqs }: FaqPreviewSectionProps) {
                     transition={{ duration: 0.6 }}
                     className="text-center"
                 >
-                    <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-[#7EAD1F]">
                         Pertanyaan Umum
                     </p>
                     <h2 className="mt-2 text-3xl font-semibold text-slate-900 sm:text-4xl">
@@ -81,7 +81,7 @@ export function FaqPreviewSection({ faqs }: FaqPreviewSectionProps) {
                     Tidak menemukan jawaban?{' '}
                     <a
                         href="/contact-us"
-                        className="font-semibold text-blue-600 hover:text-blue-700"
+                        className="font-semibold text-[#7EAD1F] hover:text-[#F8BF08]"
                     >
                         Hubungi tim kami
                     </a>

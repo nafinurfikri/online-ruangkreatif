@@ -63,7 +63,7 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                             <div className="space-y-1">
                                 <Link
                                     href={`/courses/${course.slug}`}
-                                    className="text-sm font-semibold text-slate-900 transition-colors hover:text-[#2547F9]"
+                                    className="text-sm font-semibold text-slate-900 transition-colors hover:text-[#8EBE2C]"
                                     prefetch
                                 >
                                     {course.title}
@@ -100,7 +100,7 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                         <div className="flex items-center gap-3 text-sm font-medium text-slate-700">
                             <div className="h-2 w-full max-w-[140px] overflow-hidden rounded-full bg-slate-200">
                                 <div
-                                    className="h-full rounded-full bg-[#2547F9] transition-all"
+                                    className="h-full rounded-full bg-[#8EBE2C] transition-all"
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
@@ -159,7 +159,7 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                             Akses seluruh kelas yang sudah kamu ikuti dan lanjutkan progres belajar.
                         </p>
                     </div>
-                    <Button asChild className="rounded-full bg-[#2547F9] px-5 text-sm font-semibold text-white hover:bg-[#1e3fd4]">
+                    <Button asChild className="rounded-full bg-[#8EBE2C] px-5 text-sm font-semibold text-white hover:bg-[#F8BF08]">
                         <Link href="/kelas">Tambah Kelas Baru</Link>
                     </Button>
                 </div>
@@ -171,7 +171,7 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                             <p className="max-w-md text-sm">
                                 Temukan kelas favoritmu di katalog dan mulai perjalanan belajar dengan mentor berpengalaman.
                             </p>
-                            <Button asChild className="rounded-full bg-[#2547F9] px-6 text-white hover:bg-[#1e3fd4]">
+                            <Button asChild className="rounded-full bg-[#8EBE2C] px-6 text-white hover:bg-[#F8BF08]">
                                 <Link href="/kelas">Jelajahi Kelas</Link>
                             </Button>
                         </CardContent>

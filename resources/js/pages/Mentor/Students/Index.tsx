@@ -118,7 +118,7 @@ export default function StudentsIndex({ kelas, students, stats, filters }: Stude
                         value: stats.total_students,
                         icon: Users,
                         description: 'Siswa terdaftar',
-                        color: 'text-blue-600',
+                        color: 'text-[#7EAD1F]',
                     },
                     {
                         label: 'Siswa Aktif',

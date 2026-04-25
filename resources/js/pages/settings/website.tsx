@@ -642,7 +642,7 @@ export default function WebsiteSettings({ setting }: Props) {
                                                     <img
                                                         src={logoPreview}
                                                         alt="Logo preview"
-                                                        className="h-20 w-20 rounded-md border object-cover"
+                                                        className="h-20 w-200 rounded-md border object-cover"
                                                     />
                                                     <Button type="button" variant="ghost" size="sm" onClick={() => removeImage('logo')}>
                                                         Hapus

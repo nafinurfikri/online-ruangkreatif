@@ -19,15 +19,94 @@ interface TripayChannel {
     iconUrl?: string | null;
 }
 
+interface PaymentChannel {
+    code: string;
+    name: string;
+    image?: string | null;
+    totalFee: number;
+}
+
 interface CheckoutPageProps {
     course: Course;
     promos: { id: number; name: string; code: string; discount: number }[];
     alreadyEnrolled: boolean;
-    tripayChannels: TripayChannel[];
+    tripayChannels?: TripayChannel[];
+    paymentChannels?: PaymentChannel[];
     settings?: {
         fee?: string | number | null;
     } | null;
 }
+
+// const copyAccountNumber = async () => {
+//   const accountElement = document.getElementById('accountNumber') as HTMLDivElement | null;
+//   if (accountElement) {
+//     try {
+//       await navigator.clipboard.writeText(accountElement.innerText);
+//       // Better UX - temporary button text change
+//       const button = event?.currentTarget as HTMLButtonElement;
+//       const originalText = button.innerText;
+//       button.innerText = '✅ Copied!';
+//       button.className = button.className.replace('bg-amber-500', 'bg-green-500');
+      
+//       setTimeout(() => {
+//         button.innerText = originalText;
+//         button.className = button.className.replace('bg-green-500', 'bg-amber-500');
+//       }, 2000);
+//     } catch (err) {
+//       console.error('Copy failed:', err);
+//     }
+//   }
+// };
+const copyAccountNumber = async (e?: React.MouseEvent<HTMLElement>) => {
+  if (!e) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const accountElement = document.getElementById("accountNumber") as HTMLDivElement | null;
+  const button = e.currentTarget as HTMLElement;
+
+  if (accountElement && button) {
+    try {
+      await navigator.clipboard.writeText(accountElement.innerText);
+
+      // Create toast notification (warning style)
+      const toast = document.createElement('div');
+      toast.id = 'copy-toast';
+      toast.className = 'fixed top-4 right-4 z-50 bg-[#f8bf08] text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2 opacity-0 transform translate-x-full transition-all duration-300';
+      toast.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span>Account number copied!</span>
+      `;
+      document.body.appendChild(toast);
+
+      // Animate in
+      setTimeout(() => {
+        toast.classList.remove('opacity-0', 'translate-x-full');
+      }, 100);
+
+      // Animate out after 2s
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-x-full');
+        setTimeout(() => toast.remove(), 300);
+      }, 2000);
+
+      // Button feedback (unchanged)
+      button.classList.remove("bg-[#f8bf08]");
+      button.classList.add("bg-[#f8bf08]");
+
+      setTimeout(() => {
+        button.innerText = originalText;
+        button.classList.remove("bg-[#f8bf08]");
+        button.classList.add("bg-[#f8bf08]");
+      }, 2000);
+    } catch (err) {
+      console.error("Copy failed:", err);
+    }
+  }
+};
 
 const parseAdminFeePercentage = (value: unknown): number => {
     if (typeof value === 'number' && Number.isFinite(value)) {
@@ -55,8 +134,9 @@ const currency = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0,
 });
 
-export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayChannels, settings }: CheckoutPageProps) {
-    const defaultMethod = tripayChannels.length ? 'tripay' : 'cash';
+export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayChannels = [], settings }: CheckoutPageProps) {
+    const hasPaymentChannels = (tripayChannels?.length ?? 0) > 0;
+    const defaultMethod = hasPaymentChannels ? 'tripay' : 'cash';
     const defaultChannel = tripayChannels[0]?.code ?? '';
 
     const { data, setData, post, processing, errors } = useForm({
@@ -77,20 +157,33 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
         () => Math.max(0, Math.round(baseTotal * adminFeePercentage)),
         [baseTotal, adminFeePercentage],
     );
-    const adminFee = data.payment_method === 'tripay' ? adminFeeValue : 0;
+    const adminFee = (data.payment_method === 'tripay' || data.payment_method === 'duitku') ? adminFeeValue : 0;
     const grandTotal = baseTotal + adminFee;
 
     const submit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        post(`/checkout/${course.slug}`);
+
+        // For Duitku, we need to allow external redirect
+        // Use Inertia but handle redirect in onSuccess
+        post(`/checkout/${course.slug}`, {
+            onSuccess: (page) => {
+                // Inertia will handle internal redirects automatically
+                // External redirects (redirect()->away()) will also work
+            },
+        });
     };
 
     const handlePaymentMethodChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const method = event.target.value as 'cash' | 'tripay';
+        const method = event.target.value as 'cash' | 'tripay' | 'duitku';
         setData('payment_method', method);
 
         if (method === 'tripay' && !data.payment_channel && tripayChannels[0]) {
             setData('payment_channel', tripayChannels[0].code);
+        }
+
+        // For Duitku, clear payment_channel to show all payment methods on Duitku's page
+        if (method === 'duitku') {
+            setData('payment_channel', '');
         }
     };
 
@@ -109,7 +202,7 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
                 <div className="mx-auto mt-8 flex w-full max-w-6xl flex-col gap-8 px-4 sm:mt-12 sm:px-6 lg:px-8">
                     {alreadyEnrolled ? (
                         <Card className="border-amber-400/60 bg-amber-50 shadow-sm">
-                            <CardContent className="flex flex-col gap-3 p-4 text-amber-900 sm:flex-row sm:items-center sm:justify-between">
+                            <CardContent className="flex flex-col gap-3 p-4 text-[1B211A] sm:flex-row sm:items-center sm:justify-between">
                                 <span className="font-semibold">Kamu sudah terdaftar di kursus ini.</span>
                                 <Button variant="outline" size="sm" asChild>
                                     <a href="/dashboard">Pergi ke Dashboard</a>
@@ -120,6 +213,7 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
 
                     <div className="grid gap-8 rounded-[32px] border border-slate-100 bg-white/95 p-6 shadow-xl backdrop-blur sm:gap-10 sm:p-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12 lg:p-14">
                         <form onSubmit={submit} className="space-y-6">
+
                             <Card className="border-slate-200/70 shadow-sm">
                                 <CardHeader className="space-y-1">
                                     <CardTitle className="text-xl font-semibold text-slate-900">
@@ -140,14 +234,22 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
                                                 value: 'cash' as const,
                                                 disabled: disableForm,
                                             },
-                                            {
-                                                id: 'payment-tripay',
-                                                label: 'Tripay (VA / QRIS)',
-                                                description:
-                                                    'Instruksi pembayaran otomatis dengan notifikasi instan dari Tripay.',
-                                                value: 'tripay' as const,
-                                                disabled: disableForm || tripayChannels.length === 0,
-                                            },
+                                            // {
+                                            //     id: 'payment-duitku',
+                                            //     label: 'Duitku (VA / E-Wallet)',
+                                            //     description:
+                                            //         'Pembayaran otomatis dengan berbagai metode pembayaran dari Duitku.',
+                                            //     value: 'duitku' as const,
+                                            //     disabled: disableForm,
+                                            // },
+                                            // {
+                                            //     id: 'payment-tripay',
+                                            //     label: 'Tripay (VA / QRIS)',
+                                            //     description:
+                                            //         'Instruksi pembayaran otomatis dengan notifikasi instan dari Tripay.',
+                                            //     value: 'tripay' as const,
+                                            //     disabled: disableForm || tripayChannels.length === 0,
+                                            // },
                                         ].map((option) => {
                                             const isActive = data.payment_method === option.value;
                                             return (
@@ -191,6 +293,79 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
                                     {errors.payment_method ? (
                                         <p className="text-sm text-red-500">{errors.payment_method}</p>
                                     ) : null}
+
+                                    {data.payment_method === 'cash' ? (
+                                        <Card className="border-[#8ebe2c] bg-white shadow-sm">
+                                            <CardHeader className="space-y-1">
+                                                <CardTitle className="text-xl font-semibold text-[1B211A]">
+                                                    Instruksi Transfer Manual
+                                                </CardTitle>
+                                                <p className="text-sm text-[1B211A]">
+                                                    Silakan lakukan transfer ke rekening berikut dan konfirmasi pembayaran setelah transfer.
+                                                </p>
+                                            </CardHeader>
+                                            <CardContent className="space-y-6">
+                                                <div className="grid gap-3 divide-y divide-[#8ebe2c]">
+                                                    <div className="pt-0 pb-3">
+                                                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                                            
+                                                            {/* Bank Section */}
+                                                            <div className="space-y-2">
+                                                            <Label className="text-sm font-semibold text-[1B211A]">Bank Mandiri</Label>
+                                                            <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm h-15">
+                                                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white p-1">
+                                                                    <img src="https://upload.wikimedia.org/wikipedia/en/f/fa/Bank_Mandiri_logo.svg" 
+                                                                        alt="Logo Mandiri"
+                                                                        className="h-12 w-12 object-contain"
+                                                                    />
+                                                                </div>
+                                                                <div>
+                                                                <p className="text-xs text-[1B211A]">a/n PT. Techno Innovation Group</p>
+                                                                </div>
+                                                            </div>
+                                                            </div>
+                                                            
+                                                            {/* Account Number Section */}
+                                                            <div className="space-y-2">
+                                                            <Label className="text-sm font-semibold text-black">Nomor Rekening</Label>
+                                                            <div className="bg-white p-1 rounded-xl shadow-sm flex items-center justify-between gap-1 h-15">
+                                                                <p id="accountNumber" className="text-2xl font-mono font-bold text-[1B211A] tracking-wider mx-auto flex-1 text-center">
+                                                                1150040404123
+                                                                </p>
+                                                                <button onClick={copyAccountNumber} className="bg-white text-[#808080] rounded-lg hover:text-[#d3d3d3] transition-colors">
+                                                                <ion-icon name="copy-outline" className="copy-icon cursor-pointer"/>
+                                                                </button>
+                                                            </div>
+                                                            </div>
+                                                        </div>
+                                                        </div>
+                                                    
+                                                    <div className="pt-0">
+                                                        <div className="space-y-3">
+                                                            <div className="bg-white/80 rounded-xl p-4 shadow-sm">
+                                                                <h5 className="font-semibold text-[1B211A] mb-2">Catatan Penting:</h5>
+                                                                <ul className="space-y-1 text-sm text-[1B211A]">
+                                                                    <li className="flex items-start gap-2">
+                                                                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#8ebe2c] flex-shrink-0" />
+                                                                        Transfer sesuai jumlah yang tertera di atas
+                                                                    </li>
+                                                                    <li className="flex items-start gap-2">
+                                                                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#8ebe2c] flex-shrink-0" />
+                                                                        Simpan bukti transfer (screenshot)
+                                                                    </li>
+                                                                    <li className="flex items-start gap-2">
+                                                                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#8ebe2c] flex-shrink-0" />
+                                                                        Konfirmasi pembayaran dalam 1x24 jam
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </CardContent>
+                                        </Card>
+                                    ) : null}
+                                    {/* Duitku will show payment methods on their own payment page */}
 
                                     {data.payment_method === 'tripay' ? (
                                         tripayChannels.length ? (
@@ -346,8 +521,9 @@ export default function CheckoutPage({ course, promos, alreadyEnrolled, tripayCh
                                     </div>
 
                                     <div className="rounded-2xl border border-dashed border-primary/40 bg-primary/5 p-4 text-xs text-primary">
-                                        Pembayaran Tripay akan mengarahkanmu ke halaman instruksi otomatis. Pastikan
-                                        menyelesaikan pembayaran sebelum waktu kedaluwarsa.
+                                        {data.payment_method === 'duitku' && 'Pembayaran Duitku akan mengarahkanmu ke halaman pembayaran. Pastikan menyelesaikan pembayaran sebelum waktu kedaluwarsa.'}
+                                        {data.payment_method === 'tripay' && 'Pembayaran Tripay akan mengarahkanmu ke halaman instruksi otomatis. Pastikan menyelesaikan pembayaran sebelum waktu kedaluwarsa.'}
+                                        {data.payment_method === 'cash' && 'Setelah melakukan transfer, silakan tunggu konfirmasi dari tim kami. Proses verifikasi biasanya memakan waktu 1x24 jam.'}
                                     </div>
                                 </CardContent>
                                 <CardFooter>

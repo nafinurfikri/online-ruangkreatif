@@ -58,7 +58,7 @@ export default function MentorEarningsIndex({ mentors, summary }: Props) {
             header: 'Total Kelas',
             cell: ({ row }) => (
                 <div className="text-center">
-                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-sm font-medium text-blue-700">
+                    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-sm font-medium text-[#F8BF08]">
                         {row.original.total_courses}
                     </span>
                 </div>
@@ -213,7 +213,7 @@ export default function MentorEarningsIndex({ mentors, summary }: Props) {
                                     <DollarSign className="h-5 w-5 text-white" />
                                 </div>
                                 <div className="flex-1">
-                                    <p className="text-xs font-medium uppercase tracking-wide text-amber-900/80">
+                                    <p className="text-xs font-medium uppercase tracking-wide text-[1B211A]/80">
                                         Fee Platform
                                     </p>
                                     <p className="text-xl font-bold text-amber-600">

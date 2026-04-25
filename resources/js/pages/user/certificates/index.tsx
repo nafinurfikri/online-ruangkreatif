@@ -30,7 +30,7 @@ export default function CertificatesIndex({ completedCourses }: Props) {
 
     const getGradeColor = (percentage: number) => {
         if (percentage >= 90) return 'text-emerald-600 bg-emerald-50 border-emerald-600';
-        if (percentage >= 80) return 'text-blue-600 bg-blue-50 border-blue-600';
+        if (percentage >= 80) return 'text-[#7EAD1F] bg-blue-50 border-[#7EAD1F]';
         if (percentage >= 70) return 'text-indigo-600 bg-indigo-50 border-indigo-600';
         if (percentage >= 60) return 'text-amber-600 bg-amber-50 border-amber-600';
         return 'text-red-600 bg-red-50 border-red-600';
@@ -66,14 +66,14 @@ export default function CertificatesIndex({ completedCourses }: Props) {
                     <div className="grid gap-4 md:grid-cols-3">
                         <Card className="border border-blue-200 bg-blue-50">
                             <CardContent className="flex items-center gap-4 p-4">
-                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#7EAD1F]">
                                     <Trophy className="h-5 w-5 text-white" />
                                 </div>
                                 <div>
                                     <p className="text-xs font-medium uppercase tracking-wide text-blue-900/80">
                                         Total Sertifikat
                                     </p>
-                                    <p className="text-2xl font-bold text-blue-600">
+                                    <p className="text-2xl font-bold text-[#7EAD1F]">
                                         {completedCourses.length}
                                     </p>
                                 </div>
@@ -191,7 +191,7 @@ export default function CertificatesIndex({ completedCourses }: Props) {
                             </p>
                             <Button
                                 asChild
-                                className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+                                className="bg-gradient-to-r from-[#7EAD1F] to-indigo-600 hover:from-[#F8BF08] hover:to-indigo-700"
                             >
                                 <a href={route('user.learn')}>
                                     Mulai Belajar

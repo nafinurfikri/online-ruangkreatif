@@ -2,24 +2,21 @@
 
 namespace App\Application\Checkout;
 
-use App\Application\Enrollments\Services\EnrollmentService;
 use App\Models\Enrollment;
 use App\Models\Kelas;
-use App\Notifications\PaymentPaidNotification;
 use App\Notifications\PaymentPendingNotification;
 use App\Models\PromoCode;
 use App\Models\Setting;
 use App\Models\Transaction;
 use App\Models\User;
-use App\Services\TripayService;
+use App\Services\DuitkuService;
 use Carbon\Carbon;
 use Illuminate\Validation\ValidationException;
 
 class CheckoutService
 {
     public function __construct(
-        private readonly EnrollmentService $enrollmentService,
-        private readonly TripayService $tripayService,
+        private readonly DuitkuService $duitkuService,
     ) {
     }
 
@@ -28,20 +25,47 @@ class CheckoutService
      */
     public function initiate(User $user, Kelas $kelas, array $data): Transaction
     {
+        // Check if already enrolled
         if (Enrollment::where('user_id', $user->id)->where('kelas_id', $kelas->id)->exists()) {
             throw ValidationException::withMessages([
                 'kelas' => 'Kamu sudah terdaftar di kursus ini.',
             ]);
         }
 
+        // Check if there's already a pending transaction for this user and class
+        // This prevents duplicate transactions when user clicks checkout multiple times
+        $existingPendingTransaction = Transaction::where('user_id', $user->id)
+            ->where('kelas_id', $kelas->id)
+            ->where('status', 'pending')
+            ->whereNull('deleted_at')
+            ->first();
+
+        if ($existingPendingTransaction) {
+            // If it's a Duitku transaction and not expired yet, return the existing transaction
+            if ($existingPendingTransaction->payment_method === 'duitku'
+                && $existingPendingTransaction->expired_at
+                && $existingPendingTransaction->expired_at->isFuture()) {
+                return $existingPendingTransaction;
+            }
+
+            // If it's a cash transaction that's still pending, return it
+            if ($existingPendingTransaction->payment_method === 'cash') {
+                return $existingPendingTransaction;
+            }
+
+            // If the transaction is expired, mark it as expired and create a new one
+            if ($existingPendingTransaction->expired_at && $existingPendingTransaction->expired_at->isPast()) {
+                $existingPendingTransaction->markAsExpired();
+            }
+        }
+
         $paymentMethod = $data['payment_method'] ?? 'cash';
         $paymentChannel = $data['payment_channel'] ?? null;
         $promo = null;
 
-        if ($paymentMethod === 'tripay' && empty($paymentChannel)) {
-            throw ValidationException::withMessages([
-                'payment_channel' => 'Silakan pilih kanal pembayaran Tripay.',
-            ]);
+        // For Duitku, don't send payment channel to allow user to select on Duitku's page
+        if ($paymentMethod === 'duitku') {
+            $paymentChannel = null;
         }
 
         if (!empty($data['promo_code'])) {
@@ -61,7 +85,7 @@ class CheckoutService
         $baseTotal = max($amount - $discount, 0);
 
         $adminFeeRate = $this->resolveAdminFeePercentage();
-        $shouldApplyAdminFee = $paymentMethod === 'tripay';
+        $shouldApplyAdminFee = $paymentMethod === 'duitku';
         $adminFee = $shouldApplyAdminFee ? round($baseTotal * $adminFeeRate) : 0.0;
         $grandTotal = $baseTotal + $adminFee;
 
@@ -78,7 +102,7 @@ class CheckoutService
             'kelas_id' => $kelas->id,
             'promo_code_id' => $promo?->id,
             'payment_method' => $paymentMethod,
-            'payment_channel' => $paymentMethod === 'tripay' ? $paymentChannel : null,
+            'payment_channel' => $paymentMethod === 'duitku' ? $paymentChannel : null,
             'amount' => $amount,
             'discount' => $discount,
             'total' => $grandTotal,
@@ -92,59 +116,55 @@ class CheckoutService
         ]);
 
         if ($paymentMethod === 'cash') {
-            // For MVP, mark cash payments as paid immediately
-            $transaction->markAsPaid();
-            $this->enrollmentService->enroll($user->id, $kelas->id);
-            $transaction->refresh();
-
-            // Notify user about successful payment for cash method
+            // Cash payments remain pending until admin approval
             $transaction->loadMissing(['user', 'kelas']);
-            if ($transaction->user && config('mail.notifications.payment_success_enabled', true)) {
-                $transaction->user->notify(new PaymentPaidNotification($transaction));
+            if ($transaction->user && config('mail.notifications.payment_pending_enabled', true)) {
+                $transaction->user->notify(new PaymentPendingNotification($transaction));
             }
-        } elseif ($paymentMethod === 'tripay') {
-            $tripayResponse = $this->tripayService->createTransaction([
-                'method' => $paymentChannel,
-                'merchant_ref' => $invoiceNumber,
-                'amount' => $grandTotal,
+        } elseif ($paymentMethod === 'duitku') {
+            $duitkuPayload = [
+                'merchant_order_id' => $invoiceNumber,
+                'payment_amount' => $grandTotal,
+                'payment_method' => 'SP', // Default payment method code (ShopeePay), user can select other methods on Duitku's page
                 'customer_name' => $user->name,
                 'customer_email' => $user->email,
                 'customer_phone' => $user->phone ?? '',
-                'order_items' => [
+                'product_details' => $kelas->title,
+                'item_details' => [
                     [
-                        'sku' => $kelas->slug,
                         'name' => $kelas->title,
                         'price' => $grandTotal,
                         'quantity' => 1,
-                        'product_url' => route('courses.show', $kelas->slug),
                     ],
                 ],
                 'return_url' => route('user.transactions.show', ['transaction' => $transaction->id]),
-            ]);
+                'callback_url' => route('duitku.callback'),
+            ];
 
-            if (!($tripayResponse['success'] ?? false)) {
+            // Use standard transaction API (not POP) to show all payment methods
+            $duitkuResponse = $this->duitkuService->createTransaction($duitkuPayload);
+
+            if (!($duitkuResponse['success'] ?? false)) {
                 $transaction->delete();
 
                 throw ValidationException::withMessages([
-                    'payment_method' => $tripayResponse['message'] ?? 'Gagal membuat transaksi Tripay. Silakan coba lagi.',
+                    'payment_method' => $duitkuResponse['message'] ?? 'Gagal membuat transaksi Duitku. Silakan coba lagi.',
                 ]);
             }
 
-            $tripayData = $tripayResponse['data'] ?? [];
-            $expiresAt = isset($tripayData['expired_time'])
-                ? Carbon::createFromTimestamp($tripayData['expired_time'])
-                : null;
+            $duitkuData = $duitkuResponse['data'] ?? [];
+            $expiryMinutes = $duitkuData['expiryPeriod'] ?? 1440;
+            $expiresAt = now()->addMinutes($expiryMinutes);
 
             $transaction->update([
-                'payment_channel' => $tripayData['payment_method'] ?? $paymentChannel,
-                'tripay_reference' => $tripayData['reference'] ?? null,
-                'tripay_merchant_ref' => $tripayData['merchant_ref'] ?? $invoiceNumber,
-                'payment_url' => $tripayData['checkout_url'] ?? null,
-                'payment_instructions' => $tripayData['instructions'] ?? null,
+                'payment_channel' => $duitkuData['paymentMethod'] ?? $paymentChannel,
+                'duitku_reference' => $duitkuData['reference'] ?? null,
+                'duitku_merchant_order_id' => $duitkuData['merchantOrderId'] ?? $invoiceNumber,
+                'payment_url' => $duitkuData['paymentUrl'] ?? null,
                 'expired_at' => $expiresAt,
-                'total' => (float) ($tripayData['amount'] ?? $grandTotal),
                 'metadata' => array_merge($transaction->metadata ?? [], [
-                    'tripay' => $tripayData,
+                    'duitku' => $duitkuData,
+                    'duitku_original_amount' => (float) ($duitkuData['amount'] ?? $grandTotal),
                 ]),
             ]);
 

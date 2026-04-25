@@ -82,7 +82,7 @@ export function FloatingNavbar() {
                 className={cn(
                     'relative mx-auto w-full transition-all duration-300',
                     isScrolled
-                        ? 'max-w-6xl rounded-full border border-slate-200/50 bg-white/80 shadow-xl backdrop-blur-md'
+                        ? 'max-w-screen-xl rounded-full border border-slate-200/50 bg-white/80 shadow-xl backdrop-blur-md'
                         : 'max-w-full bg-white',
                 )}
             >
@@ -90,8 +90,10 @@ export function FloatingNavbar() {
                     className={cn(
                         'mx-auto flex items-center justify-between transition-all duration-300',
                         isScrolled
-                            ? 'h-16 max-w-full px-6 lg:px-8'
-                            : 'h-20 max-w-7xl px-4 sm:px-6 lg:px-8',
+                            ? 'h-20 max-w-full px-2 lg:px-10 xl:px-10'
+                            : 'h-20 max-w-7xl px-4 lg:px-10 xl:px-14',
+                            // ? 'h-16 max-w-full px-6 lg:px-8'
+                            // : 'h-20 max-w-7xl px-4 sm:px-6 lg:px-8',
                     )}
                 >
                     <Link
@@ -103,8 +105,8 @@ export function FloatingNavbar() {
                                 src={siteLogo}
                                 alt={siteName}
                                 className={cn(
-                                    'w-20 object-cover transition-all duration-300',
-                                    isScrolled ? 'h-8' : 'h-10',
+                                    'w-60 object-cover transition-all duration-300',
+                                    isScrolled ? 'h-14' : 'h-20',
                                 )}
                             />
                         ) : (
@@ -124,9 +126,9 @@ export function FloatingNavbar() {
                             href="/"
                             className={cn(
                                 'rounded-full font-medium transition-all hover:bg-slate-100',
-                                isScrolled ? 'px-3.5 py-2 text-sm' : 'px-4 py-2 text-base',
+                                isScrolled ? 'px-4 py-2 text-base' : 'px-4 py-2 text-base',
                                 isActive('/')
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+                                    ? 'bg-[#7EAD1F] text-white hover:bg-[#6A9C1A] hover:text-white'
                                     : 'text-slate-700 hover:text-slate-900',
                             )}
                         >
@@ -140,7 +142,7 @@ export function FloatingNavbar() {
                                     'flex items-center gap-1 rounded-full font-medium transition-all hover:bg-slate-100',
                                     isScrolled ? 'px-3.5 py-2 text-sm' : 'px-4 py-2 text-base',
                                     isProfileActive()
-                                        ? 'bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+                                        ? 'bg-[#7EAD1F] text-white hover:bg-[#6A9C1A] hover:text-white'
                                         : 'text-slate-700 hover:text-slate-900',
                                 )}
                             >
@@ -183,7 +185,7 @@ export function FloatingNavbar() {
                                 'rounded-full font-medium transition-all hover:bg-slate-100',
                                 isScrolled ? 'px-3.5 py-2 text-sm' : 'px-4 py-2 text-base',
                                 isActive('/kelas')
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+                                    ? 'bg-[#7EAD1F] text-white hover:bg-[#6A9C1A] hover:text-white'
                                     : 'text-slate-700 hover:text-slate-900',
                             )}
                         >
@@ -196,7 +198,7 @@ export function FloatingNavbar() {
                                 'rounded-full font-medium transition-all hover:bg-slate-100',
                                 isScrolled ? 'px-3.5 py-2 text-sm' : 'px-4 py-2 text-base',
                                 isActive('/blog')
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+                                    ? 'bg-[#7EAD1F] text-white hover:bg-[#6A9C1A] hover:text-white'
                                     : 'text-slate-700 hover:text-slate-900',
                             )}
                         >
@@ -209,7 +211,7 @@ export function FloatingNavbar() {
                                 'rounded-full font-medium transition-all hover:bg-slate-100',
                                 isScrolled ? 'px-3.5 py-2 text-sm' : 'px-4 py-2 text-base',
                                 isActive('/contact-us')
-                                    ? 'bg-blue-600 text-white hover:bg-blue-700 hover:text-white'
+                                    ? 'bg-[#7EAD1F] text-white hover:bg-[#6A9C1A] hover:text-white'
                                     : 'text-slate-700 hover:text-slate-900',
                             )}
                         >
@@ -225,7 +227,7 @@ export function FloatingNavbar() {
                                         {user.avatar ? (
                                             <AvatarImage src={user.avatar} alt={user.name} />
                                         ) : null}
-                                        <AvatarFallback className="bg-[#2547F9] text-xs font-semibold text-white">
+                                        <AvatarFallback className="bg-[#7EAD1F] text-xs font-semibold text-white">
                                             {initials}
                                         </AvatarFallback>
                                     </Avatar>
@@ -277,12 +279,12 @@ export function FloatingNavbar() {
                                         'rounded-full text-white transition-all',
                                         isScrolled ? 'h-9 px-4 text-sm' : 'h-10 px-5 text-base',
                                     )}
-                                    style={{ backgroundColor: '#2547F9' }}
+                                    style={{ backgroundColor: '#7EAD1F' }}
                                     onMouseEnter={(event) => {
-                                        event.currentTarget.style.backgroundColor = '#1e3fd4';
+                                        event.currentTarget.style.backgroundColor = '#6A9C1A';
                                     }}
                                     onMouseLeave={(event) => {
-                                        event.currentTarget.style.backgroundColor = '#2547F9';
+                                        event.currentTarget.style.backgroundColor = '#7EAD1F';
                                     }}
                                 >
                                     <Link href="/daftar">Register</Link>
@@ -370,7 +372,7 @@ export function FloatingNavbar() {
                                         {user.avatar ? (
                                             <AvatarImage src={user.avatar} alt={user.name} />
                                         ) : null}
-                                        <AvatarFallback className="bg-[#2547F9] text-sm font-semibold text-white">
+                                        <AvatarFallback className="bg-[#8EBE2C] text-sm font-semibold text-white">
                                             {initials}
                                         </AvatarFallback>
                                     </Avatar>
@@ -402,12 +404,12 @@ export function FloatingNavbar() {
                                     <Button
                                         asChild
                                         className="h-11 rounded-full text-base font-medium text-white"
-                                        style={{ backgroundColor: '#2547F9' }}
+                                        style={{ backgroundColor: '#8EBE2C' }}
                                         onMouseEnter={(event) => {
-                                            event.currentTarget.style.backgroundColor = '#1e3fd4';
+                                            event.currentTarget.style.backgroundColor = '#F8BF08';
                                         }}
                                         onMouseLeave={(event) => {
-                                            event.currentTarget.style.backgroundColor = '#2547F9';
+                                            event.currentTarget.style.backgroundColor = '#8EBE2C';
                                         }}
                                     >
                                         <Link

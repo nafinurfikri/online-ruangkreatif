@@ -234,7 +234,7 @@ export default function CoursesIndex() {
                                     <span
                                         className="inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-white"
                                         style={{
-                                            background: 'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                            background: 'linear-gradient(135deg, #8EBE2C 0%, #F8BF08 100%)',
                                         }}
                                     >
                                         Telusuri katalog
@@ -265,7 +265,7 @@ export default function CoursesIndex() {
                                     <div className="flex gap-2 sm:w-auto">
                                         <Button
                                             type="submit"
-                                            className="h-12 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-600/90"
+                                            className="h-12 rounded-xl bg-[#7EAD1F] px-6 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-[#7EAD1F]/90"
                                         >
                                             Cari kelas
                                         </Button>
@@ -273,7 +273,7 @@ export default function CoursesIndex() {
                                             <Button
                                                 type="button"
                                                 variant="outline"
-                                                className="h-12 rounded-xl border-blue-200 bg-blue-50/60 px-5 text-sm font-semibold text-blue-600 hover:bg-blue-50"
+                                                className="h-12 rounded-xl border-blue-200 bg-blue-50/60 px-5 text-sm font-semibold text-[#7EAD1F] hover:bg-blue-50"
                                                 onClick={handleResetSearch}
                                             >
                                                 Reset
@@ -293,7 +293,7 @@ export default function CoursesIndex() {
                                                     key={category}
                                                     type="button"
                                                     variant="outline"
-                                                    className="rounded-full border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+                                                    className="rounded-full border-blue-200 bg-blue-50 px-4 py-2 text-xs font-semibold text-[#F8BF08] hover:bg-blue-100"
                                                     onClick={() => handleQuickSearch(category)}
                                                 >
                                                     {category}
@@ -325,7 +325,7 @@ export default function CoursesIndex() {
                                             <div
                                                 className="flex size-10 items-center justify-center rounded-xl text-white"
                                                 style={{
-                                                    background: 'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                                    background: 'linear-gradient(135deg, #8EBE2C 0%, #F8BF08 100%)',
                                                 }}
                                             >
                                                 <Icon className="h-5 w-5" />
@@ -359,7 +359,7 @@ export default function CoursesIndex() {
                                     <div
                                         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
                                         style={{
-                                            background: 'linear-gradient(180deg, rgba(37,71,249,0) 0%, rgba(30,63,212,0.65) 100%)',
+                                            background: 'linear-gradient(180deg, #f8c00803 0%, #8dbe2cbe 100%)',
                                         }}
                                     />
                                 </div>
@@ -367,7 +367,7 @@ export default function CoursesIndex() {
                                     <span
                                         className="inline-flex w-fit items-center gap-2 rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-white"
                                         style={{
-                                            background: 'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                            background: 'linear-gradient(135deg, #8EBE2C 0%, #F8BF08 100%)',
                                         }}
                                     >
                                         Rekomendasi editor
@@ -412,7 +412,7 @@ export default function CoursesIndex() {
                                             asChild
                                             className="h-11 rounded-xl px-6 text-sm font-semibold text-white shadow-lg transition hover:opacity-90"
                                             style={{
-                                                background: 'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                                background: 'linear-gradient(135deg, #8EBE2C 0%, #F8BF08 100%)',
                                             }}
                                         >
                                             <Link href={`/courses/${featuredCourse.slug}`} prefetch>
@@ -445,7 +445,7 @@ export default function CoursesIndex() {
                         {(filters.search || showingRange) && (
                             <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
                                 {filters.search ? (
-                                    <Badge className="rounded-full border border-blue-200 bg-blue-50 px-4 py-1 text-blue-600">
+                                    <Badge className="rounded-full border border-blue-200 bg-blue-50 px-4 py-1 text-[#7EAD1F]">
                                         Hasil untuk “{filters.search}”
                                     </Badge>
                                 ) : null}
@@ -466,7 +466,7 @@ export default function CoursesIndex() {
                         ) : (
                             <div className="mt-10 flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-slate-50 p-12 text-center">
                                 <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-blue-500/10">
-                                    <Search className="h-6 w-6 text-blue-600" />
+                                    <Search className="h-6 w-6 text-[#7EAD1F]" />
                                 </div>
                                 <p className="text-lg font-semibold text-slate-900">
                                     Belum ada kelas yang cocok.
@@ -475,7 +475,7 @@ export default function CoursesIndex() {
                                     Coba gunakan kata kunci lain atau jelajahi{' '}
                                     <Link
                                         href="/blog"
-                                        className="font-semibold text-blue-600 hover:text-blue-700"
+                                        className="font-semibold text-[#7EAD1F] hover:text-[#F8BF08]"
                                     >
                                         insight terbaru kami
                                     </Link>
@@ -491,7 +491,7 @@ export default function CoursesIndex() {
                                         type="button"
                                         variant="outline"
                                         size="sm"
-                                        className="rounded-full px-3 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-700 disabled:text-slate-300"
+                                        className="rounded-full px-3 text-sm text-slate-600 hover:bg-blue-50 hover:text-[#F8BF08] disabled:text-slate-300"
                                         disabled={courses.meta.current_page === 1}
                                         onClick={() =>
                                             handlePageChange(
@@ -524,7 +524,7 @@ export default function CoursesIndex() {
                                         className={`rounded-full px-3 text-sm ${
                                             item === courses.meta.current_page
                                                 ? ''
-                                                : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700'
+                                                : 'text-slate-600 hover:bg-blue-50 hover:text-[#F8BF08]'
                                         }`}
                                                     onClick={() =>
                                                         handlePageChange(item)
@@ -540,7 +540,7 @@ export default function CoursesIndex() {
                                         type="button"
                                         variant="outline"
                                         size="sm"
-                                        className="rounded-full px-3 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-700 disabled:text-slate-300"
+                                        className="rounded-full px-3 text-sm text-slate-600 hover:bg-blue-50 hover:text-[#F8BF08] disabled:text-slate-300"
                                         disabled={
                                             courses.meta.current_page ===
                                             courses.meta.last_page

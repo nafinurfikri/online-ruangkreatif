@@ -50,11 +50,11 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
                         </div>
                     </Link>
 
-                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(37,71,249,0.2),_transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_#F8BF08,_transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                     <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
                         {showCategory && course.category ? (
-                            <Badge className="rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-blue-700 shadow-sm">
+                            <Badge className="rounded-full border border-white/60 bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#F8BF08] shadow-sm">
                                 {course.category.name}
                             </Badge>
                         ) : null}
@@ -63,7 +63,7 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
                                 className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-white shadow-sm"
                                 style={{
                                     background:
-                                        'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                        'linear-gradient(135deg, #7EAD1F 0%, #F8BF08 100%)',
                                 }}
                             >
                                 -{Math.round((discountNominal / course.price) * 100)}%
@@ -73,7 +73,7 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
 
                     <div className="absolute bottom-4 right-4">
                         <div className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/90 px-3 py-1 text-xs font-medium text-slate-600 shadow">
-                            <Eye className="h-3.5 w-3.5 text-blue-600" />
+                            <Eye className="h-3.5 w-3.5 text-[#7EAD1F]" />
                             {course.views.toLocaleString('id-ID')}
                         </div>
                     </div>
@@ -81,7 +81,7 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
 
                 <div className="space-y-2">
                     <Link href={`/courses/${course.slug}`} prefetch>
-                        <h3 className="line-clamp-2 min-h-[3rem] text-base font-bold leading-snug text-slate-900 transition-colors duration-300 group-hover:text-blue-600 sm:text-lg">
+                        <h3 className="line-clamp-2 min-h-[3rem] text-base font-bold leading-snug text-slate-900 transition-colors duration-300 group-hover:text-[#7EAD1F] sm:text-lg">
                             {course.title}
                         </h3>
                     </Link>
@@ -118,7 +118,7 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
                             ) : null}
                         </div>
                         {hasDiscount ? (
-                            <span className="inline-flex w-fit items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                            <span className="inline-flex w-fit items-center rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#F8BF08]">
                                 Hemat {currency.format(discountNominal)}
                             </span>
                         ) : null}
@@ -135,7 +135,7 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
                                         alt={course.instructor.name}
                                     />
                                 ) : null}
-                                <AvatarFallback className="bg-blue-600 text-xs font-bold text-white">
+                                <AvatarFallback className="bg-[#7EAD1F] text-xs font-bold text-white">
                                     {getInitials(course.instructor.name)}
                                 </AvatarFallback>
                             </Avatar>
@@ -156,9 +156,9 @@ export function CourseCard({ course, showCategory = true }: CourseCardProps) {
                         className="group/btn h-11 w-full rounded-xl text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl"
                         style={{
                             background:
-                                'linear-gradient(135deg, #2547F9 0%, #1e3fd4 100%)',
+                                'linear-gradient(135deg, #7EAD1F 0%, #F8BF08 100%)',
                             boxShadow:
-                                '0 12px 18px -8px rgba(37, 71, 249, 0.45), 0 6px 10px -6px rgba(30, 63, 212, 0.25)',
+                                '0 12px 18px -8px #7EAD1F, 0 6px 10px -6px #F8BF08',
                         }}
                     >
                         <Link

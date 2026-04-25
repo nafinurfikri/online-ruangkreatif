@@ -27,6 +27,8 @@ class Transaction extends Model
         'platform_fee',
         'tripay_reference',
         'tripay_merchant_ref',
+        'duitku_reference',
+        'duitku_merchant_order_id',
         'payment_url',
         'payment_instructions',
         'status',
@@ -105,6 +107,11 @@ class Transaction extends Model
     public function isTripay(): bool
     {
         return $this->payment_method === 'tripay';
+    }
+
+    public function isDuitku(): bool
+    {
+        return $this->payment_method === 'duitku';
     }
 
     public function markAsPaid(): void

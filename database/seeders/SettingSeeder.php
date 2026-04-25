@@ -15,9 +15,9 @@ class SettingSeeder extends Seeder
         Setting::create([
             'site_name' => 'Course LMS',
             'keyword' => 'kursus online, belajar online, pelatihan, e-learning',
-            'email' => 'info@courselms.com',
+            'email' => 'online@ruangkreatif.com',
             'address' => 'Jl. Pendidikan No. 123, Jakarta Selatan, DKI Jakarta 12345',
-            'phone' => '+62 21 1234 5678',
+            'phone' => '+62 851 8060 0560',
             'desc' => 'Platform pembelajaran online terbaik di Indonesia. Kami menyediakan berbagai kursus berkualitas dengan instruktur berpengalaman untuk membantu Anda mengembangkan skill dan karir.',
             'yt' => 'https://youtube.com/@courselms',
             'ig' => 'https://instagram.com/courselms',

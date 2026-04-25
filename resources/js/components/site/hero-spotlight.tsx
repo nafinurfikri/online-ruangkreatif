@@ -49,31 +49,31 @@ export function HeroSpotlight() {
                 {/* Large blur shape - top left */}
                 <div
                     className="absolute left-[10%] top-0 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-3xl"
-                    style={{ backgroundColor: '#2547F9' }}
+                    style={{ backgroundColor: '#7EAD1F' }}
                 ></div>
 
                 {/* Medium blur shape - top right */}
                 <div
                     className="absolute right-[15%] top-[10%] h-[400px] w-[400px] translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
-                    style={{ backgroundColor: '#4d6bff' }}
+                    style={{ backgroundColor: '#F8BF08' }}
                 ></div>
 
                 {/* Large blur shape - center */}
                 <div
                     className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-10 blur-3xl"
-                    style={{ backgroundColor: '#2547F9' }}
+                    style={{ backgroundColor: '#7EAD1F' }}
                 ></div>
 
                 {/* Small blur shape - bottom left */}
                 <div
                     className="absolute bottom-[10%] left-[20%] h-[300px] w-[300px] -translate-x-1/2 translate-y-1/2 rounded-full opacity-25 blur-3xl"
-                    style={{ backgroundColor: '#1e3fd4' }}
+                    style={{ backgroundColor: '#7EAD1F' }}
                 ></div>
 
                 {/* Medium blur shape - bottom right */}
                 <div
                     className="absolute bottom-[5%] right-[10%] h-[450px] w-[450px] translate-x-1/2 translate-y-1/2 rounded-full opacity-15 blur-3xl"
-                    style={{ backgroundColor: '#4d6bff' }}
+                    style={{ backgroundColor: '#F8BF08' }}
                 ></div>
             </div>
 
@@ -92,12 +92,12 @@ export function HeroSpotlight() {
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ delay: 0.2, duration: 0.5 }}
-                            className="inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[#2547F9]"
-                            style={{ backgroundColor: '#2547F9' + '10' }}
+                            className="inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[#7EAD1F]"
+                            style={{ backgroundColor: '#7EAD1F' + '10' }}
                         >
                             <span className="relative flex h-2 w-2">
-                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ backgroundColor: '#2547F9' + '66' }}></span>
-                                <span className="relative inline-flex h-2 w-2 rounded-full" style={{ backgroundColor: '#2547F9' }}></span>
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ backgroundColor: '#7EAD1F' + '66' }}></span>
+                                <span className="relative inline-flex h-2 w-2 rounded-full" style={{ backgroundColor: '#7EAD1F' }}></span>
                             </span>
                             Belajar Kapan Saja, Di Mana Saja
                         </motion.div>
@@ -107,7 +107,7 @@ export function HeroSpotlight() {
                             <h1 className="font-poppins text-5xl font-bold leading-tight tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
                                 {heroTitle.split(' ').slice(0, -2).join(' ')}{' '}
                                 <span className="relative inline-block">
-                                    <span className="relative z-10 text-transparent" style={{ backgroundImage: 'linear-gradient(to right, #2547F9, #1e3fd4, #1837af)', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
+                                    <span className="relative z-10 text-transparent" style={{ backgroundImage: 'linear-gradient(to right, #7EAD1F, #7EAD1F, #F8BF08)', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
                                         {heroTitle.split(' ').slice(-2).join(' ')}
                                     </span>
                                     <svg
@@ -132,15 +132,15 @@ export function HeroSpotlight() {
                                             >
                                                 <stop
                                                     offset="0%"
-                                                    stopColor="#2547F9"
+                                                    stopColor="#7EAD1F"
                                                 />
                                                 <stop
                                                     offset="50%"
-                                                    stopColor="#1e3fd4"
+                                                    stopColor="#7EAD1F"
                                                 />
                                                 <stop
                                                     offset="100%"
-                                                    stopColor="#1837af"
+                                                    stopColor="#F8BF08"
                                                 />
                                             </linearGradient>
                                         </defs>
@@ -185,14 +185,14 @@ export function HeroSpotlight() {
                                 asChild
                                 className="group h-14 rounded-xl px-8 font-poppins text-base font-semibold shadow-lg transition-all hover:shadow-xl"
                                 style={{
-                                    background: 'linear-gradient(to right, #2547F9, #1e3fd4)',
+                                    background: 'linear-gradient(to right, #7EAD1F, #9ccc3b)',
                                     boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.3)',
                                 }}
                                 onMouseEnter={(e) => {
-                                    e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(37, 71, 249, 0.4)';
+                                    e.currentTarget.style.boxShadow = '0 20px 25px -5px #9ccc3b';
                                 }}
                                 onMouseLeave={(e) => {
-                                    e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(37, 71, 249, 0.3)';
+                                    e.currentTarget.style.boxShadow = '0 10px 15px -3px #7EAD1F';
                                 }}
                             >
                                 <Link href="/kelas">
@@ -280,7 +280,7 @@ export function HeroSpotlight() {
                                                         {badgeSubtitle}
                                                     </p>
                                                 </div>
-                                                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full shadow-lg" style={{ background: 'linear-gradient(to bottom right, #2547F9, #1837af)', boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.5)' }}>
+                                                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full shadow-lg" style={{ background: 'linear-gradient(to bottom right, #7EAD1F, #F8BF08)', boxShadow: '0 10px 15px -3px rgba(37, 71, 249, 0.5)' }}>
                                                     <svg
                                                         className="h-6 w-6 text-white"
                                                         fill="none"
@@ -369,13 +369,13 @@ export function HeroSpotlight() {
                                         >
                                             <div className="flex items-center gap-3">
                                                 <div className="flex -space-x-2">
-                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #4d6bff, #2547F9)' }}>
+                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #F8BF08, #7EAD1F)' }}>
                                                         <User className="h-4 w-4 text-white" />
                                                     </div>
-                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #2547F9, #1e3fd4)' }}>
+                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #7EAD1F, #7EAD1F)' }}>
                                                         <User className="h-4 w-4 text-white" />
                                                     </div>
-                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #1e3fd4, #1837af)' }}>
+                                                    <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-white" style={{ background: 'linear-gradient(to bottom right, #7EAD1F, #F8BF08)' }}>
                                                         <User className="h-4 w-4 text-white" />
                                                     </div>
                                                 </div>
@@ -406,7 +406,7 @@ export function HeroSpotlight() {
                                 ease: "easeInOut",
                             }}
                             className="absolute -right-8 top-16 h-20 w-20 rounded-2xl opacity-20 blur-xl"
-                            style={{ background: 'linear-gradient(to bottom right, #4d6bff, #2547F9)' }}
+                            style={{ background: 'linear-gradient(to bottom right, #F8BF08, #7EAD1F)' }}
                         ></motion.div>
 
                         <motion.div
@@ -421,7 +421,7 @@ export function HeroSpotlight() {
                                 delay: 1,
                             }}
                             className="absolute -left-6 bottom-20 h-24 w-24 rounded-full opacity-20 blur-xl"
-                            style={{ background: 'linear-gradient(to bottom right, #2547F9, #1837af)' }}
+                            style={{ background: 'linear-gradient(to bottom right, #7EAD1F, #F8BF08)' }}
                         ></motion.div>
 
                         <motion.div
@@ -436,7 +436,7 @@ export function HeroSpotlight() {
                                 delay: 2,
                             }}
                             className="absolute -right-4 -bottom-4 h-16 w-16 rounded-xl opacity-20 blur-lg"
-                            style={{ background: 'linear-gradient(to bottom right, #1e3fd4, #1329a3)' }}
+                            style={{ background: 'linear-gradient(to bottom right, #7EAD1F, #F8BF08)' }}
                         ></motion.div>
                     </motion.div>
                 </div>

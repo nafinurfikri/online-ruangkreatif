@@ -12,7 +12,7 @@
 
         {{-- Open Graph / Facebook --}}
         <meta property="og:type" content="website">
-        <meta property="og:title" content="{{ $settings['site_name'] ?? config('app.name', 'Laravel') }}">
+        <meta property="og:title" content="{{ $settings['site_name'] ?? config('app.name', 'ruangkreatif Online') }}">
         <meta property="og:description" content="{{ $settings['desc'] ?? 'Platform pembelajaran online terbaik' }}">
         @if(!empty($settings['thumbnail']))
         <meta property="og:image" content="{{ $settings['thumbnail'] }}">
@@ -20,7 +20,7 @@
 
         {{-- Twitter --}}
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ $settings['site_name'] ?? config('app.name', 'Laravel') }}">
+        <meta name="twitter:title" content="{{ $settings['site_name'] ?? config('app.name', 'ruangkreatif Online') }}">
         <meta name="twitter:description" content="{{ $settings['desc'] ?? 'Platform pembelajaran online terbaik' }}">
         @if(!empty($settings['thumbnail']))
         <meta name="twitter:image" content="{{ $settings['thumbnail'] }}">
@@ -33,7 +33,7 @@
             }
         </style>
 
-        <title inertia>{{ $settings['site_name'] ?? config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ $settings['site_name'] ?? config('app.name', 'ruangkreatif Online') }}</title>
 
         @if(!empty($settings['favicon']))
             <link rel="icon" href="{{ $settings['favicon'] }}" sizes="any">
@@ -46,6 +46,9 @@
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
 
         @routes
         @viteReactRefresh
