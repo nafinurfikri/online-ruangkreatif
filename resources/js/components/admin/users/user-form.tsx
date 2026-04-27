@@ -168,6 +168,8 @@ export function UserForm({
                             <Label htmlFor="phone">Nomor Telepon</Label>
                             <Input
                                 id="phone"
+                                type="tel"
+                                pattern="[0-9]*" 
                                 value={values.phone ?? ''}
                                 onChange={(event) => onChange('phone', event.target.value)}
                                 placeholder="08xxxxxxxxxx"

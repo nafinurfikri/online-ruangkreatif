@@ -54,6 +54,7 @@ export default function UserRegister() {
                 <Input
                   id="phone"
                   type="tel"
+                  pattern="[0-9]*" 
                   name="phone"
                   required
                   autoComplete="tel"

@@ -126,6 +126,8 @@ export default function Profile({
                                     <Label htmlFor="phone">Phone</Label>
                                     <Input
                                         id="phone"
+                                        type="tel"
+                                        pattern="[0-9]*" 
                                         className="mt-1 block w-full"
                                         defaultValue={
                                             (auth.user as any).phone ?? ''
