@@ -709,12 +709,6 @@ export default function Edit({
                                                 <SelectItem value="pending">
                                                     Pending Review
                                                 </SelectItem>
-                                                <SelectItem value="approved">
-                                                    Approved
-                                                </SelectItem>
-                                                <SelectItem value="rejected">
-                                                    Rejected
-                                                </SelectItem>
                                             </SelectContent>
                                         </Select>
                                     )}
