@@ -307,7 +307,7 @@ export function FloatingNavbar() {
                             <SheetHeader className="text-left">
                                 <SheetTitle>Menu</SheetTitle>
                             </SheetHeader>
-                            <div className="mt-8 flex flex-col gap-2">
+                            <div className="mt-8 flex flex-col gap-2 h-full">
                                 <Link
                                     href="/"
                                     onClick={() => setMobileMenuOpen(false)}
@@ -367,29 +367,50 @@ export function FloatingNavbar() {
                             </div>
 
                             {user ? (
-                                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                                    <Avatar className="size-12 border border-slate-200">
-                                        {user.avatar ? (
-                                            <AvatarImage src={user.avatar} alt={user.name} />
-                                        ) : null}
-                                        <AvatarFallback className="bg-[#8EBE2C] text-sm font-semibold text-white">
-                                            {initials}
-                                        </AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1 text-sm">
-                                        <p className="font-semibold text-slate-900">{user.name}</p>
-                                        <p className="text-xs text-slate-500">{user.email}</p>
-                                    </div>
-                                    <Button
-                                        variant="outline"
-                                        className="rounded-full border-slate-300 text-slate-600 hover:bg-slate-100"
-                                        onClick={handleLogout}
-                                    >
-                                        Logout
-                                    </Button>
-                                </div>
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger className="mx-5 mb-6 p-4 flex items-center justify-start gap-2 rounded-2xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-700 cursor-pointer">
+                                        <Avatar className="size-12 border border-slate-200">
+                                            {user.avatar ? (
+                                                <AvatarImage src={user.avatar} alt={user.name} />
+                                            ) : null}
+                                            <AvatarFallback className="bg-[#8Ebe2c] text-sm font-semibold text-white">
+                                                {initials}
+                                            </AvatarFallback>
+                                        </Avatar>
+                                        <div className="flex-1 text-sm max-w-[150px] truncate text-left">
+                                            <p className="font-semibold text-slate-900">{user.name}</p>
+                                            <p className="text-xs text-slate-500">{user.email}</p>
+                                        </div>
+                                        <ChevronDown className="h-4 w-4 text-slate-400 ml-auto" />
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-0 mb-2 rounded-lg border border-slate-200 bg-white p-2 shadow-lg" side="top" align="end">
+                                        <DropdownMenuItem asChild className="cursor-pointer">
+                                            <Link href="/dashboard" className="flex items-center gap-2">
+                                                <LayoutDashboard className="h-4 w-4" />
+                                                Dashboard
+                                            </Link>
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem asChild className="cursor-pointer">
+                                            <Link href="/dashboard/profile" className="flex items-center gap-2">
+                                                <User className="h-4 w-4" />
+                                                Profil
+                                            </Link>
+                                        </DropdownMenuItem>
+                                        <DropdownMenuSeparator className="my-1" />
+                                        <DropdownMenuItem
+                                            onSelect={(event) => {
+                                                event.preventDefault();
+                                                handleLogout();
+                                            }}
+                                            className="cursor-pointer text-red-600 focus:text-red-600"
+                                        >
+                                            <LogOut className="mr-2 h-4 w-4" />
+                                            Logout
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                            </DropdownMenu>
                             ) : (
-                                <div className="mt-8 flex flex-col gap-3 px-2">
+                                <div className="mx-5 mb-6 flex flex-col gap-3 px-2">
                                     <Button
                                         asChild
                                         className="h-11 rounded-full bg-slate-200 text-base font-medium text-slate-700 hover:bg-slate-300"
