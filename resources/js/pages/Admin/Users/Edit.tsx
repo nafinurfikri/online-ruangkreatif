@@ -78,7 +78,7 @@ interface EditUserPageProps {
 type UserFormErrors = Partial<Record<keyof UserFormState, string>>;
 
 export default function EditUserPage({ user, roles }: EditUserPageProps) {
-    const { data, setData, put, processing, errors } = useForm<UserFormState>({
+    const { data, setData, post, transform, processing, errors } = useForm<UserFormState>({
         name: user.name || '',
         email: user.email || '',
         phone: user.phone ?? '',
@@ -96,12 +96,16 @@ export default function EditUserPage({ user, roles }: EditUserPageProps) {
     const typedErrors: UserFormErrors = errors;
 
     const handleChange = <K extends keyof UserFormState>(field: K, value: UserFormState[K]) => {
-        setData(field, value);
+        setData(field, value as never);
     };
 
     const handleSubmit = () => {
-        console.log('Submitting form data:', data); // ✅ Debug log
-        put(`/admin/users/${user.id}`, { 
+        transform((formData) => ({
+            ...formData,
+            _method: 'put',
+        }));
+
+        post(`/admin/users/${user.id}`, {
             forceFormData: true,
             preserveState: true,
             preserveScroll: true,

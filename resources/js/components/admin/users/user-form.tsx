@@ -17,12 +17,12 @@ import { toast } from 'sonner';
 export interface UserFormState {
     name: string;
     email: string;
-    phone?: string;
-    address?: string;
-    role?: string;
+    phone: string;
+    address: string;
+    role: string;
     status: string;
-    password?: string;
-    password_confirmation?: string;
+    password: string;
+    password_confirmation: string;
     avatar: File | null;
 }
 
