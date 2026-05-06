@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
 import type { ApexOptions } from 'apexcharts';
+import { useEffect, useState } from 'react';
 
 interface RevenueLineChartProps {
     data: Array<{ label: string; value: number }>;
@@ -86,17 +86,12 @@ export function RevenueLineChart({ data }: RevenueLineChartProps) {
     if (!Chart) {
         return (
             <div className="flex h-[350px] items-center justify-center">
-                <div className="text-sm text-muted-foreground">Loading chart...</div>
+                <div className="text-sm text-muted-foreground">
+                    Loading chart...
+                </div>
             </div>
         );
     }
 
-    return (
-        <Chart
-            options={options}
-            series={series}
-            type="area"
-            height={350}
-        />
-    );
+    return <Chart options={options} series={series} type="area" height={350} />;
 }

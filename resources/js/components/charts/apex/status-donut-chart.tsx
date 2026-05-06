@@ -1,16 +1,16 @@
-import { useState, useEffect } from 'react';
 import type { ApexOptions } from 'apexcharts';
+import { useEffect, useState } from 'react';
 
 interface StatusDonutChartProps {
     data: Array<{ label: string; value: number }>;
 }
 
 const STATUS_COLORS: Record<string, string> = {
-    'Berhasil': '#10b981',
-    'Menunggu': '#f59e0b',
-    'Kadaluarsa': '#94a3b8',
-    'Gagal': '#ef4444',
-    'Refund': '#8b5cf6',
+    Berhasil: '#10b981',
+    Menunggu: '#f59e0b',
+    Kadaluarsa: '#94a3b8',
+    Gagal: '#ef4444',
+    Refund: '#8b5cf6',
 };
 
 export function StatusDonutChart({ data }: StatusDonutChartProps) {
@@ -71,7 +71,10 @@ export function StatusDonutChart({ data }: StatusDonutChartProps) {
                             fontWeight: 600,
                             color: '#64748b',
                             formatter: (w) => {
-                                const total = w.globals.seriesTotals.reduce((a: number, b: number) => a + b, 0);
+                                const total = w.globals.seriesTotals.reduce(
+                                    (a: number, b: number) => a + b,
+                                    0,
+                                );
                                 return total.toString();
                             },
                         },
@@ -122,17 +125,14 @@ export function StatusDonutChart({ data }: StatusDonutChartProps) {
     if (!Chart) {
         return (
             <div className="flex h-[300px] items-center justify-center">
-                <div className="text-sm text-muted-foreground">Loading chart...</div>
+                <div className="text-sm text-muted-foreground">
+                    Loading chart...
+                </div>
             </div>
         );
     }
 
     return (
-        <Chart
-            options={options}
-            series={series}
-            type="donut"
-            height={300}
-        />
+        <Chart options={options} series={series} type="donut" height={300} />
     );
 }

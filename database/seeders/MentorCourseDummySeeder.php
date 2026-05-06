@@ -63,7 +63,7 @@ class MentorCourseDummySeeder extends Seeder
             ['id' => 3],
             [
                 'name' => 'Mentor Digital',
-                'email' => 'mentor.digital@example.com',
+                'email' => 'mentor@mentor.com',
                 'password' => Hash::make('mentor123'),
                 'email_verified_at' => now(),
                 'role' => 'mentor',
