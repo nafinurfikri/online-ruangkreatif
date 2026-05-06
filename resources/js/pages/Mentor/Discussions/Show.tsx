@@ -126,7 +126,7 @@ export default function MentorDiscussionShow({
                             {discussion.title}
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            Diskusi di kelas {kelas.title}
+                            Diskusi di Kelas {kelas.title}
                         </p>
                     </div>
 

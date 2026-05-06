@@ -1,19 +1,26 @@
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 import {
     ArrowLeft,
     BookOpen,
+    CheckCircle2,
     DollarSign,
     Edit,
     Eye,
@@ -24,7 +31,6 @@ import {
     TrendingUp,
     Users,
     Video,
-    CheckCircle2,
 } from 'lucide-react';
 
 interface Category {
@@ -176,7 +182,13 @@ const resolveImageUrl = (path: string | null | undefined) => {
     return `/storage/${normalized}`;
 };
 
-const STATUS_LABEL: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
+const STATUS_LABEL: Record<
+    string,
+    {
+        label: string;
+        variant: 'default' | 'secondary' | 'destructive' | 'outline';
+    }
+> = {
     draft: { label: 'Draft', variant: 'secondary' },
     pending: { label: 'Menunggu Persetujuan', variant: 'outline' },
     approved: { label: 'Disetujui', variant: 'default' },
@@ -189,11 +201,17 @@ const formatCurrency = (value: number | string | undefined) => {
         return 'Rp 0';
     }
 
-    const numeric = typeof value === 'string' ? Number.parseFloat(value) : value;
+    const numeric =
+        typeof value === 'string' ? Number.parseFloat(value) : value;
     return `Rp ${Number(numeric || 0).toLocaleString('id-ID')}`;
 };
 
-export default function Show({ kelas, stats, canManage = false, basePath = '/mentor/kelas' }: Props) {
+export default function Show({
+    kelas,
+    stats,
+    canManage = false,
+    basePath = '/mentor/kelas',
+}: Props) {
     const breadcrumbs: BreadcrumbItem[] = [
         {
             title: 'Kelas Saya',
@@ -232,7 +250,7 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                 {/* Header */}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <div className="flex items-center gap-3 mb-2">
+                        <div className="mb-2 flex items-center gap-3">
                             <h1 className="text-2xl font-semibold tracking-tight">
                                 {kelas.title}
                             </h1>
@@ -255,7 +273,10 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                             </div>
                             <div className="flex items-center gap-1">
                                 <Eye className="h-4 w-4" />
-                                {(kelas.views ?? 0).toLocaleString('id-ID')} views
+                                {(kelas.views ?? 0).toLocaleString(
+                                    'id-ID',
+                                )}{' '}
+                                views
                             </div>
                         </div>
                     </div>
@@ -281,11 +302,15 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Total Pendapatan</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Total Pendapatan
+                            </CardTitle>
                             <DollarSign className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{formatCurrency(stats.total_revenue)}</div>
+                            <div className="text-2xl font-bold">
+                                {formatCurrency(stats.total_revenue)}
+                            </div>
                             <p className="text-xs text-muted-foreground">
                                 {stats.total_sales} penjualan
                             </p>
@@ -294,11 +319,15 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
 
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Total Siswa</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Total Siswa
+                            </CardTitle>
                             <Users className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{stats.total_students}</div>
+                            <div className="text-2xl font-bold">
+                                {stats.total_students}
+                            </div>
                             <p className="text-xs text-muted-foreground">
                                 Siswa terdaftar
                             </p>
@@ -307,11 +336,15 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
 
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Diskusi</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Diskusi
+                            </CardTitle>
                             <MessageSquare className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{stats.total_discussions}</div>
+                            <div className="text-2xl font-bold">
+                                {stats.total_discussions}
+                            </div>
                             <p className="text-xs text-muted-foreground">
                                 Total diskusi
                             </p>
@@ -320,11 +353,15 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
 
                     <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Rating</CardTitle>
+                            <CardTitle className="text-sm font-medium">
+                                Rating
+                            </CardTitle>
                             <Star className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
-                            <div className="text-2xl font-bold">{stats.average_rating.toFixed(1)}</div>
+                            <div className="text-2xl font-bold">
+                                {stats.average_rating.toFixed(1)}
+                            </div>
                             <p className="text-xs text-muted-foreground">
                                 Dari {stats.total_reviews} review
                             </p>
@@ -334,43 +371,61 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
 
                 {/* Quick Actions */}
                 <div className="grid gap-4 md:grid-cols-3">
-                    <Card className="hover:bg-accent/50 transition-colors cursor-pointer">
-                        <Link href={`${basePath}/${kelas.id}/students`} className="block">
+                    <Card className="cursor-pointer transition-colors hover:bg-accent/50">
+                        <Link
+                            href={`${basePath}/${kelas.id}/students`}
+                            className="block"
+                        >
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-base font-medium">Kelola Siswa</CardTitle>
+                                <CardTitle className="text-base font-medium">
+                                    Kelola Siswa
+                                </CardTitle>
                                 <Users className="h-5 w-5 text-primary" />
                             </CardHeader>
                             <CardContent>
                                 <p className="text-sm text-muted-foreground">
-                                    Lihat dan kelola {stats.total_students} siswa terdaftar
+                                    Lihat dan kelola {stats.total_students}{' '}
+                                    siswa terdaftar
                                 </p>
                             </CardContent>
                         </Link>
                     </Card>
 
-                    <Card className="hover:bg-accent/50 transition-colors cursor-pointer">
-                        <Link href={`${basePath}/${kelas.id}/discussions`} className="block">
+                    <Card className="cursor-pointer transition-colors hover:bg-accent/50">
+                        <Link
+                            href={`${basePath}/${kelas.id}/discussions`}
+                            className="block"
+                        >
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-base font-medium">Diskusi & Q&A</CardTitle>
+                                <CardTitle className="text-base font-medium">
+                                    Diskusi & Q&A
+                                </CardTitle>
                                 <MessageSquare className="h-5 w-5 text-primary" />
                             </CardHeader>
                             <CardContent>
                                 <p className="text-sm text-muted-foreground">
-                                    Lihat dan balas {stats.total_discussions} diskusi
+                                    Lihat dan balas {stats.total_discussions}{' '}
+                                    diskusi
                                 </p>
                             </CardContent>
                         </Link>
                     </Card>
 
-                    <Card className="hover:bg-accent/50 transition-colors cursor-pointer">
-                        <Link href={`${basePath}/${kelas.id}/reviews`} className="block">
+                    <Card className="cursor-pointer transition-colors hover:bg-accent/50">
+                        <Link
+                            href={`${basePath}/${kelas.id}/reviews`}
+                            className="block"
+                        >
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                                <CardTitle className="text-base font-medium">Reviews</CardTitle>
+                                <CardTitle className="text-base font-medium">
+                                    Reviews
+                                </CardTitle>
                                 <Star className="h-5 w-5 text-primary" />
                             </CardHeader>
                             <CardContent>
                                 <p className="text-sm text-muted-foreground">
-                                    Kelola {stats.total_reviews} review dari siswa
+                                    Kelola {stats.total_reviews} review dari
+                                    siswa
                                 </p>
                             </CardContent>
                         </Link>
@@ -380,14 +435,14 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                 {/* Grid Layout */}
                 <div className="grid gap-6 lg:grid-cols-3">
                     {/* Left Column - Main Content */}
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className="space-y-6 lg:col-span-2">
                         {/* Course Image */}
                         {kelas.image && (
                             <Card className="overflow-hidden">
                                 <img
                                     src={resolveImageUrl(kelas.image) ?? ''}
                                     alt={kelas.title}
-                                    className="w-full h-80 object-cover"
+                                    className="h-80 w-full object-cover"
                                 />
                             </Card>
                         )}
@@ -400,39 +455,59 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                             <CardContent className="space-y-4">
                                 {kelas.desc ? (
                                     <div>
-                                        <h4 className="font-semibold mb-2">Deskripsi Singkat</h4>
+                                        <h4 className="mb-2 font-semibold">
+                                            Deskripsi Singkat
+                                        </h4>
                                         <div
-                                            className="text-sm text-muted-foreground prose prose-sm max-w-none"
-                                            dangerouslySetInnerHTML={{ __html: kelas.desc }}
+                                            className="prose prose-sm max-w-none text-sm text-muted-foreground"
+                                            dangerouslySetInnerHTML={{
+                                                __html: kelas.desc,
+                                            }}
                                         />
                                     </div>
                                 ) : (
-                                    <p className="text-sm text-muted-foreground">Belum ada deskripsi.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        Belum ada deskripsi.
+                                    </p>
                                 )}
 
                                 {kelas.body ? (
                                     <div>
-                                        <h4 className="font-semibold mb-2">Deskripsi Lengkap</h4>
+                                        <h4 className="mb-2 font-semibold">
+                                            Deskripsi Lengkap
+                                        </h4>
                                         <div
-                                            className="text-sm text-muted-foreground prose prose-sm max-w-none"
-                                            dangerouslySetInnerHTML={{ __html: kelas.body }}
+                                            className="prose prose-sm max-w-none text-sm text-muted-foreground"
+                                            dangerouslySetInnerHTML={{
+                                                __html: kelas.body,
+                                            }}
                                         />
                                     </div>
                                 ) : null}
 
-                                {kelas.benefits && kelas.benefits.length > 0 && (
-                                    <div>
-                                        <h4 className="font-semibold mb-2">Benefit Kelas</h4>
-                                        <ul className="space-y-2">
-                                            {kelas.benefits.map((benefit) => (
-                                                <li key={benefit.id} className="flex items-start gap-2 text-sm">
-                                                    <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                                                    <span>{benefit.name}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
+                                {kelas.benefits &&
+                                    kelas.benefits.length > 0 && (
+                                        <div>
+                                            <h4 className="mb-2 font-semibold">
+                                                Benefit Kelas
+                                            </h4>
+                                            <ul className="space-y-2">
+                                                {kelas.benefits.map(
+                                                    (benefit) => (
+                                                        <li
+                                                            key={benefit.id}
+                                                            className="flex items-start gap-2 text-sm"
+                                                        >
+                                                            <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-green-600" />
+                                                            <span>
+                                                                {benefit.name}
+                                                            </span>
+                                                        </li>
+                                                    ),
+                                                )}
+                                            </ul>
+                                        </div>
+                                    )}
                             </CardContent>
                         </Card>
 
@@ -442,7 +517,9 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <Video className="h-5 w-5" />
-                                        <CardTitle>Materi Pembelajaran</CardTitle>
+                                        <CardTitle>
+                                            Materi Pembelajaran
+                                        </CardTitle>
                                     </div>
                                     <Badge variant="outline">
                                         {stats.total_videos} Video
@@ -451,65 +528,94 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                             </CardHeader>
                             <CardContent>
                                 {(kelas.sections?.length ?? 0) === 0 ? (
-                                    <p className="text-sm text-muted-foreground text-center py-4">
+                                    <p className="py-4 text-center text-sm text-muted-foreground">
                                         Belum ada bagian materi.
                                     </p>
                                 ) : (
-                                    <Accordion type="multiple" className="space-y-2">
-                                        {kelas.sections!.map((section, index) => (
-                                            <AccordionItem
-                                                key={section.id}
-                                                value={`section-${section.id}`}
-                                                className="border rounded-lg px-4"
-                                            >
-                                                <AccordionTrigger className="hover:no-underline">
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-semibold">
-                                                            {index + 1}
+                                    <Accordion
+                                        type="multiple"
+                                        className="space-y-2"
+                                    >
+                                        {kelas.sections!.map(
+                                            (section, index) => (
+                                                <AccordionItem
+                                                    key={section.id}
+                                                    value={`section-${section.id}`}
+                                                    className="rounded-lg border px-4"
+                                                >
+                                                    <AccordionTrigger className="hover:no-underline">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                                                                {index + 1}
+                                                            </div>
+                                                            <div className="text-left">
+                                                                <p className="font-medium">
+                                                                    {
+                                                                        section.title
+                                                                    }
+                                                                </p>
+                                                                <p className="text-xs text-muted-foreground">
+                                                                    {
+                                                                        section
+                                                                            .videos
+                                                                            .length
+                                                                    }{' '}
+                                                                    video
+                                                                </p>
+                                                            </div>
                                                         </div>
-                                                        <div className="text-left">
-                                                            <p className="font-medium">{section.title}</p>
-                                                            <p className="text-xs text-muted-foreground">
-                                                                {section.videos.length} video
+                                                    </AccordionTrigger>
+                                                    <AccordionContent className="space-y-3 pt-4">
+                                                        {section.videos
+                                                            .length === 0 ? (
+                                                            <p className="py-4 text-center text-sm text-muted-foreground">
+                                                                Belum ada video
                                                             </p>
-                                                        </div>
-                                                    </div>
-                                                </AccordionTrigger>
-                                                <AccordionContent className="space-y-3 pt-4">
-                                                    {section.videos.length === 0 ? (
-                                                        <p className="text-sm text-muted-foreground text-center py-4">
-                                                            Belum ada video
-                                                        </p>
-                                                    ) : (
-                                                        <div className="space-y-3">
-                                                            {section.videos.map((video, vIndex) => (
-                                                                <div
-                                                                    key={video.id}
-                                                                    className="space-y-2 p-3 border rounded-lg bg-muted/30"
-                                                                >
-                                                                    <div className="flex items-center gap-2">
-                                                                        <div className="flex items-center justify-center w-6 h-6 rounded bg-primary/20 text-primary text-xs font-semibold">
-                                                                            {vIndex + 1}
+                                                        ) : (
+                                                            <div className="space-y-3">
+                                                                {section.videos.map(
+                                                                    (
+                                                                        video,
+                                                                        vIndex,
+                                                                    ) => (
+                                                                        <div
+                                                                            key={
+                                                                                video.id
+                                                                            }
+                                                                            className="space-y-2 rounded-lg border bg-muted/30 p-3"
+                                                                        >
+                                                                            <div className="flex items-center gap-2">
+                                                                                <div className="flex h-6 w-6 items-center justify-center rounded bg-primary/20 text-xs font-semibold text-primary">
+                                                                                    {vIndex +
+                                                                                        1}
+                                                                                </div>
+                                                                                <h4 className="text-sm font-medium">
+                                                                                    {
+                                                                                        video.title
+                                                                                    }
+                                                                                </h4>
+                                                                            </div>
+                                                                            <div className="aspect-video overflow-hidden rounded-lg bg-black">
+                                                                                <iframe
+                                                                                    src={getYoutubeEmbedUrl(
+                                                                                        video.video,
+                                                                                    )}
+                                                                                    title={
+                                                                                        video.title
+                                                                                    }
+                                                                                    className="h-full w-full"
+                                                                                    allowFullScreen
+                                                                                />
+                                                                            </div>
                                                                         </div>
-                                                                        <h4 className="font-medium text-sm">
-                                                                            {video.title}
-                                                                        </h4>
-                                                                    </div>
-                                                                    <div className="aspect-video rounded-lg overflow-hidden bg-black">
-                                                                        <iframe
-                                                                            src={getYoutubeEmbedUrl(video.video)}
-                                                                            title={video.title}
-                                                                            className="w-full h-full"
-                                                                            allowFullScreen
-                                                                        />
-                                                                    </div>
-                                                                </div>
-                                                            ))}
-                                                        </div>
-                                                    )}
-                                                </AccordionContent>
-                                            </AccordionItem>
-                                        ))}
+                                                                    ),
+                                                                )}
+                                                            </div>
+                                                        )}
+                                                    </AccordionContent>
+                                                </AccordionItem>
+                                            ),
+                                        )}
                                     </Accordion>
                                 )}
                             </CardContent>
@@ -530,25 +636,31 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 {(kelas.quizzes?.length ?? 0) === 0 ? (
-                                    <p className="text-sm text-muted-foreground text-center py-4">
+                                    <p className="py-4 text-center text-sm text-muted-foreground">
                                         Belum ada kuis.
                                     </p>
                                 ) : (
                                     (kelas.quizzes ?? []).map((quiz, index) => (
                                         <div
                                             key={quiz.id}
-                                            className="p-4 border rounded-lg space-y-3 bg-muted/30"
+                                            className="space-y-3 rounded-lg border bg-muted/30 p-4"
                                         >
                                             <div className="flex items-start gap-3">
-                                                <div className="flex items-center justify-center min-w-8 h-8 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                                                <div className="flex h-8 min-w-8 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
                                                     {index + 1}
                                                 </div>
                                                 <div className="flex-1 space-y-3">
-                                                    <p className="font-medium">{quiz.question}</p>
+                                                    <p className="font-medium">
+                                                        {quiz.question}
+                                                    </p>
 
                                                     {quiz.image && (
                                                         <img
-                                                            src={resolveImageUrl(quiz.image) ?? ''}
+                                                            src={
+                                                                resolveImageUrl(
+                                                                    quiz.image,
+                                                                ) ?? ''
+                                                            }
                                                             alt="Quiz"
                                                             className="w-full max-w-md rounded-lg border"
                                                         />
@@ -558,36 +670,62 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                                                         <p className="text-xs font-medium text-muted-foreground uppercase">
                                                             Pilihan Jawaban:
                                                         </p>
-                                                        {quiz.quiz_answers.map((answer, aIndex) => (
-                                                            <div
-                                                                key={answer.id}
-                                                                className={`p-3 rounded-lg border ${
-                                                                    answer.point > 0
-                                                                        ? 'bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-900'
-                                                                        : 'bg-muted/50'
-                                                                }`}
-                                                            >
-                                                                <div className="flex items-center justify-between gap-2">
-                                                                    <div className="flex items-center gap-2">
-                                                                        <span className="text-xs font-semibold text-muted-foreground">
-                                                                            {String.fromCharCode(65 + aIndex)}.
-                                                                        </span>
-                                                                        <p className={`text-sm ${
-                                                                            answer.point > 0
-                                                                                ? 'text-green-900 dark:text-green-100 font-medium'
-                                                                                : 'text-foreground'
-                                                                        }`}>
-                                                                            {answer.answer}
-                                                                        </p>
+                                                        {quiz.quiz_answers.map(
+                                                            (
+                                                                answer,
+                                                                aIndex,
+                                                            ) => (
+                                                                <div
+                                                                    key={
+                                                                        answer.id
+                                                                    }
+                                                                    className={`rounded-lg border p-3 ${
+                                                                        answer.point >
+                                                                        0
+                                                                            ? 'border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950/20'
+                                                                            : 'bg-muted/50'
+                                                                    }`}
+                                                                >
+                                                                    <div className="flex items-center justify-between gap-2">
+                                                                        <div className="flex items-center gap-2">
+                                                                            <span className="text-xs font-semibold text-muted-foreground">
+                                                                                {String.fromCharCode(
+                                                                                    65 +
+                                                                                        aIndex,
+                                                                                )}
+                                                                                .
+                                                                            </span>
+                                                                            <p
+                                                                                className={`text-sm ${
+                                                                                    answer.point >
+                                                                                    0
+                                                                                        ? 'font-medium text-green-900 dark:text-green-100'
+                                                                                        : 'text-foreground'
+                                                                                }`}
+                                                                            >
+                                                                                {
+                                                                                    answer.answer
+                                                                                }
+                                                                            </p>
+                                                                        </div>
+                                                                        {answer.point >
+                                                                            0 && (
+                                                                            <Badge
+                                                                                variant="outline"
+                                                                                className="border-green-300 bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
+                                                                            >
+                                                                                Benar
+                                                                                (
+                                                                                {
+                                                                                    answer.point
+                                                                                }{' '}
+                                                                                poin)
+                                                                            </Badge>
+                                                                        )}
                                                                     </div>
-                                                                    {answer.point > 0 && (
-                                                                        <Badge variant="outline" className="bg-green-100 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-300">
-                                                                            Benar ({answer.point} poin)
-                                                                        </Badge>
-                                                                    )}
                                                                 </div>
-                                                            </div>
-                                                        ))}
+                                                            ),
+                                                        )}
                                                     </div>
                                                 </div>
                                             </div>
@@ -603,7 +741,9 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                         {/* Price Card */}
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-lg">Harga Kelas</CardTitle>
+                                <CardTitle className="text-lg">
+                                    Harga Kelas
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div>
@@ -612,9 +752,12 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                                     </p>
                                     {Number(kelas.discount ?? 0) > 0 && (
                                         <div className="mt-2 flex items-center gap-2">
-                                            <Badge variant="destructive">Diskon</Badge>
+                                            <Badge variant="destructive">
+                                                Diskon
+                                            </Badge>
                                             <p className="text-sm font-medium text-green-600">
-                                                -{formatCurrency(kelas.discount)}
+                                                -
+                                                {formatCurrency(kelas.discount)}
                                             </p>
                                         </div>
                                     )}
@@ -626,32 +769,55 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                         {kelas.enrollments && kelas.enrollments.length > 0 && (
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg">Siswa Terbaru</CardTitle>
+                                    <CardTitle className="text-lg">
+                                        Siswa Terbaru
+                                    </CardTitle>
                                     <CardDescription>
                                         {stats.total_students} siswa terdaftar
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
-                                    {kelas.enrollments.slice(0, 5).map((enrollment) => (
-                                        <div key={enrollment.id} className="flex items-center gap-3">
-                                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-                                                {enrollment.user.name.charAt(0).toUpperCase()}
+                                    {kelas.enrollments
+                                        .slice(0, 5)
+                                        .map((enrollment) => (
+                                            <div
+                                                key={enrollment.id}
+                                                className="flex items-center gap-3"
+                                            >
+                                                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                                                    {enrollment.user.name
+                                                        .charAt(0)
+                                                        .toUpperCase()}
+                                                </div>
+                                                <div className="flex-1 space-y-0.5">
+                                                    <p className="text-sm font-medium">
+                                                        {enrollment.user.name}
+                                                    </p>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {new Date(
+                                                            enrollment.created_at,
+                                                        ).toLocaleDateString(
+                                                            'id-ID',
+                                                            {
+                                                                day: 'numeric',
+                                                                month: 'short',
+                                                                year: 'numeric',
+                                                            },
+                                                        )}
+                                                    </p>
+                                                </div>
                                             </div>
-                                            <div className="flex-1 space-y-0.5">
-                                                <p className="text-sm font-medium">{enrollment.user.name}</p>
-                                                <p className="text-xs text-muted-foreground">
-                                                    {new Date(enrollment.created_at).toLocaleDateString('id-ID', {
-                                                        day: 'numeric',
-                                                        month: 'short',
-                                                        year: 'numeric',
-                                                    })}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
+                                        ))}
                                     {stats.total_students > 5 && (
-                                        <Button variant="outline" size="sm" className="w-full" asChild>
-                                            <Link href={`${basePath}/${kelas.id}/students`}>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="w-full"
+                                            asChild
+                                        >
+                                            <Link
+                                                href={`${basePath}/${kelas.id}/students`}
+                                            >
                                                 Lihat Semua Siswa
                                             </Link>
                                         </Button>
@@ -664,30 +830,49 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                         {kelas.discussions && kelas.discussions.length > 0 && (
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg">Diskusi Terbaru</CardTitle>
+                                    <CardTitle className="text-lg">
+                                        Diskusi Terbaru
+                                    </CardTitle>
                                     <CardDescription>
                                         {stats.total_discussions} diskusi total
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
-                                    {kelas.discussions.slice(0, 5).map((discussion) => (
-                                        <div key={discussion.id} className="rounded-lg border p-3 hover:bg-accent/50 transition-colors">
-                                            <div className="flex items-start justify-between gap-2 mb-2">
-                                                <p className="text-sm font-medium line-clamp-2">{discussion.title}</p>
-                                                {discussion.is_resolved && (
-                                                    <Badge variant="outline" className="text-xs shrink-0">
-                                                        Resolved
-                                                    </Badge>
-                                                )}
+                                    {kelas.discussions
+                                        .slice(0, 5)
+                                        .map((discussion) => (
+                                            <div
+                                                key={discussion.id}
+                                                className="rounded-lg border p-3 transition-colors hover:bg-accent/50"
+                                            >
+                                                <div className="mb-2 flex items-start justify-between gap-2">
+                                                    <p className="line-clamp-2 text-sm font-medium">
+                                                        {discussion.title}
+                                                    </p>
+                                                    {discussion.is_resolved && (
+                                                        <Badge
+                                                            variant="outline"
+                                                            className="shrink-0 text-xs"
+                                                        >
+                                                            Resolved
+                                                        </Badge>
+                                                    )}
+                                                </div>
+                                                <p className="text-xs text-muted-foreground">
+                                                    oleh {discussion.user.name}
+                                                </p>
                                             </div>
-                                            <p className="text-xs text-muted-foreground">
-                                                oleh {discussion.user.name}
-                                            </p>
-                                        </div>
-                                    ))}
+                                        ))}
                                     {stats.total_discussions > 5 && (
-                                        <Button variant="outline" size="sm" className="w-full" asChild>
-                                            <Link href={`${basePath}/${kelas.id}/discussions`}>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="w-full"
+                                            asChild
+                                        >
+                                            <Link
+                                                href={`${basePath}/${kelas.id}/discussions`}
+                                            >
                                                 Lihat Semua Diskusi
                                             </Link>
                                         </Button>
@@ -700,21 +885,31 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                         {kelas.reviews && kelas.reviews.length > 0 && (
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg">Review Terbaru</CardTitle>
+                                    <CardTitle className="text-lg">
+                                        Review Terbaru
+                                    </CardTitle>
                                     <CardDescription>
-                                        Rating rata-rata: {stats.average_rating.toFixed(1)} dari {stats.total_reviews} review
+                                        Rating rata-rata:{' '}
+                                        {stats.average_rating.toFixed(1)} dari{' '}
+                                        {stats.total_reviews} review
                                     </CardDescription>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
                                     {kelas.reviews.slice(0, 5).map((review) => (
-                                        <div key={review.id} className="rounded-lg border p-3">
-                                            <div className="flex items-center gap-2 mb-2">
+                                        <div
+                                            key={review.id}
+                                            className="rounded-lg border p-3"
+                                        >
+                                            <div className="mb-2 flex items-center gap-2">
                                                 <div className="flex items-center gap-1">
-                                                    {Array.from({ length: 5 }).map((_, i) => (
+                                                    {Array.from({
+                                                        length: 5,
+                                                    }).map((_, i) => (
                                                         <Star
                                                             key={i}
                                                             className={`h-3 w-3 ${
-                                                                i < review.rating
+                                                                i <
+                                                                review.rating
                                                                     ? 'fill-yellow-400 text-yellow-400'
                                                                     : 'text-muted-foreground'
                                                             }`}
@@ -726,15 +921,22 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                                                 </span>
                                             </div>
                                             {review.review && (
-                                                <p className="text-sm text-muted-foreground line-clamp-2">
+                                                <p className="line-clamp-2 text-sm text-muted-foreground">
                                                     {review.review}
                                                 </p>
                                             )}
                                         </div>
                                     ))}
                                     {stats.total_reviews > 5 && (
-                                        <Button variant="outline" size="sm" className="w-full" asChild>
-                                            <Link href={`${basePath}/${kelas.id}/reviews`}>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
+                                            className="w-full"
+                                            asChild
+                                        >
+                                            <Link
+                                                href={`${basePath}/${kelas.id}/reviews`}
+                                            >
                                                 Lihat Semua Review
                                             </Link>
                                         </Button>
@@ -744,76 +946,126 @@ export default function Show({ kelas, stats, canManage = false, basePath = '/men
                         )}
 
                         {/* Recent Transactions */}
-                        {kelas.transactions && kelas.transactions.length > 0 && (
-                            <Card>
-                                <CardHeader>
-                                    <CardTitle className="text-lg">Transaksi Terbaru</CardTitle>
-                                    <CardDescription>
-                                        Total {stats.total_sales} penjualan
-                                    </CardDescription>
-                                </CardHeader>
-                                <CardContent className="space-y-3">
-                                    {kelas.transactions.map((transaction) => (
-                                        <div key={transaction.id} className="rounded-lg border p-3">
-                                            <div className="flex items-center justify-between text-sm">
-                                                <div className="flex flex-col">
-                                                    <span className="font-medium">{transaction.user?.name ?? 'Pengguna'}</span>
-                                                    <span className="text-xs text-muted-foreground">
-                                                        {transaction.paid_at
-                                                            ? new Date(transaction.paid_at).toLocaleDateString('id-ID', {
-                                                                  day: 'numeric',
-                                                                  month: 'short',
-                                                                  year: 'numeric',
-                                                              })
-                                                            : 'Pending'}
-                                                    </span>
+                        {kelas.transactions &&
+                            kelas.transactions.length > 0 && (
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle className="text-lg">
+                                            Transaksi Terbaru
+                                        </CardTitle>
+                                        <CardDescription>
+                                            Total {stats.total_sales} penjualan
+                                        </CardDescription>
+                                    </CardHeader>
+                                    <CardContent className="space-y-3">
+                                        {kelas.transactions.map(
+                                            (transaction) => (
+                                                <div
+                                                    key={transaction.id}
+                                                    className="rounded-lg border p-3"
+                                                >
+                                                    <div className="flex items-center justify-between text-sm">
+                                                        <div className="flex flex-col">
+                                                            <span className="font-medium">
+                                                                {transaction
+                                                                    .user
+                                                                    ?.name ??
+                                                                    'Pengguna'}
+                                                            </span>
+                                                            <span className="text-xs text-muted-foreground">
+                                                                {transaction.paid_at
+                                                                    ? new Date(
+                                                                          transaction.paid_at,
+                                                                      ).toLocaleDateString(
+                                                                          'id-ID',
+                                                                          {
+                                                                              day: 'numeric',
+                                                                              month: 'short',
+                                                                              year: 'numeric',
+                                                                          },
+                                                                      )
+                                                                    : 'Pending'}
+                                                            </span>
+                                                        </div>
+                                                        <span className="font-semibold text-green-600">
+                                                            {formatCurrency(
+                                                                transaction.total,
+                                                            )}
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <span className="font-semibold text-green-600">{formatCurrency(transaction.total)}</span>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </CardContent>
-                            </Card>
-                        )}
+                                            ),
+                                        )}
+                                    </CardContent>
+                                </Card>
+                            )}
 
                         {/* Info Card */}
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-lg">Informasi Kelas</CardTitle>
+                                <CardTitle className="text-lg">
+                                    Informasi Kelas
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-3">
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Status</p>
-                                    <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Status
+                                    </p>
+                                    <Badge variant={statusMeta.variant}>
+                                        {statusMeta.label}
+                                    </Badge>
                                 </div>
                                 <Separator />
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Kategori</p>
-                                    <p className="text-sm font-medium">{kelas.category?.name ?? '-'}</p>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Kategori
+                                    </p>
+                                    <p className="text-sm font-medium">
+                                        {kelas.category?.name ?? '-'}
+                                    </p>
                                 </div>
                                 <Separator />
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Level</p>
-                                    <p className="text-sm font-medium">{kelas.level?.name ?? '-'}</p>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Level
+                                    </p>
+                                    <p className="text-sm font-medium">
+                                        {kelas.level?.name ?? '-'}
+                                    </p>
                                 </div>
                                 <Separator />
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Tipe</p>
-                                    <p className="text-sm font-medium">{kelas.type?.name ?? '-'}</p>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Tipe
+                                    </p>
+                                    <p className="text-sm font-medium">
+                                        {kelas.type?.name ?? '-'}
+                                    </p>
                                 </div>
                                 <Separator />
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Total Materi</p>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Total Materi
+                                    </p>
                                     <div className="flex items-center gap-4 text-sm">
-                                        <span className="font-medium">{stats.total_videos} Video</span>
-                                        <span className="font-medium">{stats.total_quizzes} Kuis</span>
+                                        <span className="font-medium">
+                                            {stats.total_videos} Video
+                                        </span>
+                                        <span className="font-medium">
+                                            {stats.total_quizzes} Kuis
+                                        </span>
                                     </div>
                                 </div>
                                 <Separator />
                                 <div className="space-y-1">
-                                    <p className="text-xs font-medium text-muted-foreground uppercase">Dibuat</p>
+                                    <p className="text-xs font-medium text-muted-foreground uppercase">
+                                        Dibuat
+                                    </p>
                                     <p className="text-sm font-medium">
-                                        {new Date(kelas.created_at).toLocaleDateString('id-ID', {
+                                        {new Date(
+                                            kelas.created_at,
+                                        ).toLocaleDateString('id-ID', {
                                             year: 'numeric',
                                             month: 'long',
                                             day: 'numeric',

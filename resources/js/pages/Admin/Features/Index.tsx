@@ -6,6 +6,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import { DataTable } from '@/components/ui/data-table';
 import {
     Dialog,
     DialogContent,
@@ -14,17 +15,16 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { DataTable } from '@/components/ui/data-table';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
-import { Head, useForm } from '@inertiajs/react';
 import AppLayout from '@/layouts/app-layout';
+import { Head, useForm } from '@inertiajs/react';
 import type { ColumnDef } from '@tanstack/react-table';
-import { Edit, Plus, Trash2, Eye, EyeOff } from 'lucide-react';
-import { useState } from 'react';
 import * as Icons from 'lucide-react';
+import { Edit, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 
 interface Feature {
     id: number;
@@ -65,7 +65,9 @@ export default function FeaturesIndex({ features }: Props) {
 
     // Get icon component dynamically
     const getIcon = (iconName: string) => {
-        const IconComponent = Icons[iconName as keyof typeof Icons] as React.ComponentType<{ className?: string }>;
+        const IconComponent = Icons[
+            iconName as keyof typeof Icons
+        ] as React.ComponentType<{ className?: string }>;
         return IconComponent || Icons.HelpCircle;
     };
 
@@ -160,7 +162,7 @@ export default function FeaturesIndex({ features }: Props) {
             header: 'Deskripsi',
             enableSorting: false,
             cell: ({ row }) => (
-                <p className="max-w-md text-sm text-muted-foreground line-clamp-2">
+                <p className="line-clamp-2 max-w-md text-sm text-muted-foreground">
                     {row.getValue('description')}
                 </p>
             ),
@@ -191,7 +193,7 @@ export default function FeaturesIndex({ features }: Props) {
         {
             id: 'actions',
             header: () => (
-                <div className="flex justify-end text-xs font-semibold uppercase text-muted-foreground">
+                <div className="flex justify-end text-xs font-semibold text-muted-foreground uppercase">
                     Aksi
                 </div>
             ),
@@ -228,7 +230,7 @@ export default function FeaturesIndex({ features }: Props) {
         <AppLayout>
             <Head title="Kelola Features" />
 
-            <div className="py-6">
+            <div className="px-6 py-6">
                 <div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
                     <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div>
@@ -236,7 +238,8 @@ export default function FeaturesIndex({ features }: Props) {
                                 Kelola Features
                             </h1>
                             <p className="text-sm text-muted-foreground">
-                                Tambah, edit, dan atur urutan fitur yang tampil di halaman beranda.
+                                Tambah, edit, dan atur urutan fitur yang tampil
+                                di halaman beranda.
                             </p>
                         </div>
                         <Button onClick={() => setIsCreateOpen(true)}>
@@ -248,7 +251,9 @@ export default function FeaturesIndex({ features }: Props) {
                     <div className="mb-6 grid gap-4 md:grid-cols-3">
                         <Card>
                             <CardHeader className="pb-3">
-                                <CardDescription>Total Features</CardDescription>
+                                <CardDescription>
+                                    Total Features
+                                </CardDescription>
                                 <CardTitle className="text-3xl">
                                     {features.length}
                                 </CardTitle>
@@ -276,7 +281,8 @@ export default function FeaturesIndex({ features }: Props) {
                         <CardHeader>
                             <CardTitle>Daftar Features</CardTitle>
                             <CardDescription>
-                                Kelola fitur yang ditampilkan di halaman beranda.
+                                Kelola fitur yang ditampilkan di halaman
+                                beranda.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -308,7 +314,10 @@ export default function FeaturesIndex({ features }: Props) {
                                     id="create-title"
                                     value={createForm.data.title}
                                     onChange={(e) =>
-                                        createForm.setData('title', e.target.value)
+                                        createForm.setData(
+                                            'title',
+                                            e.target.value,
+                                        )
                                     }
                                     placeholder="Instruktur Berpengalaman"
                                     required
@@ -320,12 +329,17 @@ export default function FeaturesIndex({ features }: Props) {
                                 )}
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="create-description">Deskripsi</Label>
+                                <Label htmlFor="create-description">
+                                    Deskripsi
+                                </Label>
                                 <Textarea
                                     id="create-description"
                                     value={createForm.data.description}
                                     onChange={(e) =>
-                                        createForm.setData('description', e.target.value)
+                                        createForm.setData(
+                                            'description',
+                                            e.target.value,
+                                        )
                                     }
                                     placeholder="Belajar langsung dari para ahli..."
                                     rows={3}
@@ -338,12 +352,17 @@ export default function FeaturesIndex({ features }: Props) {
                                 )}
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="create-icon">Icon (Lucide Icon Name)</Label>
+                                <Label htmlFor="create-icon">
+                                    Icon (Lucide Icon Name)
+                                </Label>
                                 <Input
                                     id="create-icon"
                                     value={createForm.data.icon}
                                     onChange={(e) =>
-                                        createForm.setData('icon', e.target.value)
+                                        createForm.setData(
+                                            'icon',
+                                            e.target.value,
+                                        )
                                     }
                                     placeholder="GraduationCap"
                                     required
@@ -372,7 +391,10 @@ export default function FeaturesIndex({ features }: Props) {
                                     type="number"
                                     value={createForm.data.order}
                                     onChange={(e) =>
-                                        createForm.setData('order', parseInt(e.target.value))
+                                        createForm.setData(
+                                            'order',
+                                            parseInt(e.target.value),
+                                        )
                                     }
                                     min="0"
                                     required
@@ -402,8 +424,13 @@ export default function FeaturesIndex({ features }: Props) {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" disabled={createForm.processing}>
-                                {createForm.processing ? 'Menyimpan...' : 'Simpan'}
+                            <Button
+                                type="submit"
+                                disabled={createForm.processing}
+                            >
+                                {createForm.processing
+                                    ? 'Menyimpan...'
+                                    : 'Simpan'}
                             </Button>
                         </DialogFooter>
                     </form>
@@ -427,7 +454,10 @@ export default function FeaturesIndex({ features }: Props) {
                                     id="edit-title"
                                     value={editForm.data.title}
                                     onChange={(e) =>
-                                        editForm.setData('title', e.target.value)
+                                        editForm.setData(
+                                            'title',
+                                            e.target.value,
+                                        )
                                     }
                                     required
                                 />
@@ -438,12 +468,17 @@ export default function FeaturesIndex({ features }: Props) {
                                 )}
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="edit-description">Deskripsi</Label>
+                                <Label htmlFor="edit-description">
+                                    Deskripsi
+                                </Label>
                                 <Textarea
                                     id="edit-description"
                                     value={editForm.data.description}
                                     onChange={(e) =>
-                                        editForm.setData('description', e.target.value)
+                                        editForm.setData(
+                                            'description',
+                                            e.target.value,
+                                        )
                                     }
                                     rows={3}
                                     required
@@ -455,7 +490,9 @@ export default function FeaturesIndex({ features }: Props) {
                                 )}
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="edit-icon">Icon (Lucide Icon Name)</Label>
+                                <Label htmlFor="edit-icon">
+                                    Icon (Lucide Icon Name)
+                                </Label>
                                 <Input
                                     id="edit-icon"
                                     value={editForm.data.icon}
@@ -488,7 +525,10 @@ export default function FeaturesIndex({ features }: Props) {
                                     type="number"
                                     value={editForm.data.order}
                                     onChange={(e) =>
-                                        editForm.setData('order', parseInt(e.target.value))
+                                        editForm.setData(
+                                            'order',
+                                            parseInt(e.target.value),
+                                        )
                                     }
                                     min="0"
                                     required
@@ -518,8 +558,13 @@ export default function FeaturesIndex({ features }: Props) {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" disabled={editForm.processing}>
-                                {editForm.processing ? 'Menyimpan...' : 'Simpan'}
+                            <Button
+                                type="submit"
+                                disabled={editForm.processing}
+                            >
+                                {editForm.processing
+                                    ? 'Menyimpan...'
+                                    : 'Simpan'}
                             </Button>
                         </DialogFooter>
                     </form>

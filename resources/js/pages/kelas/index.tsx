@@ -1,21 +1,3 @@
-import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
-import { Head, Link, router, usePage } from '@inertiajs/react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ColumnDef } from '@tanstack/react-table';
-import { toast } from 'sonner';
-import {
-    Plus,
-    Pencil,
-    Trash2,
-    ArrowUpDown,
-    Check,
-    X as XIcon,
-    Eye,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { DataTable } from '@/components/ui/data-table';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -26,6 +8,16 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import { DataTable } from '@/components/ui/data-table';
 import {
     Select,
     SelectContent,
@@ -33,7 +25,20 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
+import AppLayout from '@/layouts/app-layout';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { ColumnDef } from '@tanstack/react-table';
+import {
+    ArrowUpDown,
+    Check,
+    Eye,
+    Pencil,
+    Plus,
+    Trash2,
+    X as XIcon,
+} from 'lucide-react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
 interface Category {
     id: number;
@@ -86,7 +91,10 @@ interface Props {
 
 const STATUS_LABEL: Record<
     string,
-    { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }
+    {
+        label: string;
+        variant: 'default' | 'secondary' | 'destructive' | 'outline';
+    }
 > = {
     draft: { label: 'Draft', variant: 'secondary' },
     pending: { label: 'Menunggu', variant: 'outline' },
@@ -100,7 +108,8 @@ const formatCurrency = (value: number | string | undefined) => {
         return 'Rp 0';
     }
 
-    const numeric = typeof value === 'string' ? Number.parseFloat(value) : value;
+    const numeric =
+        typeof value === 'string' ? Number.parseFloat(value) : value;
     return `Rp ${Number(numeric || 0).toLocaleString('id-ID')}`;
 };
 
@@ -122,7 +131,9 @@ export default function KelasIndex({
     canReview = false,
     basePath = '/admin/kelas',
 }: Props) {
-    const { flash } = usePage().props as { flash?: { success?: string; error?: string } };
+    const { flash } = usePage().props as {
+        flash?: { success?: string; error?: string };
+    };
     const [deleteOpen, setDeleteOpen] = useState(false);
     const [selectedKelas, setSelectedKelas] = useState<Kelas | null>(null);
     const [approvingId, setApprovingId] = useState<number | null>(null);
@@ -146,7 +157,8 @@ export default function KelasIndex({
     const filteredData = useMemo(() => {
         return kelas.filter((item) => {
             const matchCategory =
-                categoryFilter === 'all' || item.category.id === Number(categoryFilter);
+                categoryFilter === 'all' ||
+                item.category.id === Number(categoryFilter);
             const matchType =
                 typeFilter === 'all' || item.type.id === Number(typeFilter);
             const matchLevel =
@@ -190,35 +202,44 @@ export default function KelasIndex({
         });
     };
 
-    const handleApprove = useCallback((item: Kelas) => {
-        if (approvingId) return;
-        setApprovingId(item.id);
-        router.post(
-            `${basePath}/${item.id}/approve`,
-            {},
-            {
-                preserveScroll: true,
-                onSuccess: () => toast.success('Kelas disetujui.'),
-                onError: () => toast.error('Gagal menyetujui kelas.'),
-                onFinish: () => setApprovingId(null),
-            },
-        );
-    }, [approvingId, basePath]);
+    const handleApprove = useCallback(
+        (item: Kelas) => {
+            if (approvingId) return;
+            setApprovingId(item.id);
+            router.post(
+                `${basePath}/${item.id}/approve`,
+                {},
+                {
+                    preserveScroll: true,
+                    onSuccess: () => toast.success('Kelas disetujui.'),
+                    onError: () => toast.error('Gagal menyetujui kelas.'),
+                    onFinish: () => setApprovingId(null),
+                },
+            );
+        },
+        [approvingId, basePath],
+    );
 
-    const handleReject = useCallback((item: Kelas) => {
-        const reason = window.prompt('Masukkan alasan penolakan (opsional):', '');
-        setRejectingId(item.id);
-        router.post(
-            `${basePath}/${item.id}/reject`,
-            { reason },
-            {
-                preserveScroll: true,
-                onSuccess: () => toast.success('Kelas ditolak.'),
-                onError: () => toast.error('Gagal menolak kelas.'),
-                onFinish: () => setRejectingId(null),
-            },
-        );
-    }, [basePath]);
+    const handleReject = useCallback(
+        (item: Kelas) => {
+            const reason = window.prompt(
+                'Masukkan alasan penolakan (opsional):',
+                '',
+            );
+            setRejectingId(item.id);
+            router.post(
+                `${basePath}/${item.id}/reject`,
+                { reason },
+                {
+                    preserveScroll: true,
+                    onSuccess: () => toast.success('Kelas ditolak.'),
+                    onError: () => toast.error('Gagal menolak kelas.'),
+                    onFinish: () => setRejectingId(null),
+                },
+            );
+        },
+        [basePath],
+    );
 
     const columns = useMemo<ColumnDef<Kelas>[]>(() => {
         const baseColumns: ColumnDef<Kelas>[] = [
@@ -243,7 +264,7 @@ export default function KelasIndex({
                                     className="h-16 w-24 rounded-md object-cover"
                                 />
                             ) : (
-                                <div className="h-16 w-24 rounded-md bg-muted flex items-center justify-center text-xs text-muted-foreground">
+                                <div className="flex h-16 w-24 items-center justify-center rounded-md bg-muted text-xs text-muted-foreground">
                                     No Image
                                 </div>
                             )}
@@ -267,7 +288,9 @@ export default function KelasIndex({
                 ),
                 cell: ({ row }) => (
                     <div className="flex flex-col">
-                        <span className="font-medium">{row.original.title}</span>
+                        <span className="font-medium">
+                            {row.original.title}
+                        </span>
                         <span className="text-xs text-muted-foreground">
                             {row.original.category.name}
                         </span>
@@ -304,29 +327,28 @@ export default function KelasIndex({
                 accessorKey: 'status',
                 header: 'Status',
                 cell: ({ row }) => {
-                    const meta = STATUS_LABEL[row.original.status] ?? STATUS_LABEL.draft;
+                    const meta =
+                        STATUS_LABEL[row.original.status] ?? STATUS_LABEL.draft;
                     return <Badge variant={meta.variant}>{meta.label}</Badge>;
                 },
             },
         ];
 
         if (isMentor) {
-            baseColumns.push(
-                {
-                    id: 'sales',
-                    header: 'Penjualan',
-                    cell: ({ row }) => (
-                        <div className="flex flex-col text-sm">
-                            <span className="font-medium">
-                                {row.original.total_sales ?? 0} transaksi
-                            </span>
-                            <span className="text-muted-foreground">
-                                {formatCurrency(row.original.total_revenue)}
-                            </span>
-                        </div>
-                    ),
-                },
-            );
+            baseColumns.push({
+                id: 'sales',
+                header: 'Penjualan',
+                cell: ({ row }) => (
+                    <div className="flex flex-col text-sm">
+                        <span className="font-medium">
+                            {row.original.total_sales ?? 0} transaksi
+                        </span>
+                        <span className="text-muted-foreground">
+                            {formatCurrency(row.original.total_revenue)}
+                        </span>
+                    </div>
+                ),
+            });
         }
 
         if (canManage) {
@@ -408,7 +430,11 @@ export default function KelasIndex({
                 header: 'Detail',
                 enableSorting: false,
                 cell: ({ row }) => (
-                    <Button size="sm" asChild className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]">
+                    <Button
+                        size="sm"
+                        asChild
+                        className="bg-[#7EAD1F] text-white hover:bg-[#F8BF08]"
+                    >
                         <Link href={`${basePath}/${row.original.id}`}>
                             <Eye className="h-4 w-4" /> Detail
                         </Link>
@@ -418,7 +444,16 @@ export default function KelasIndex({
         }
 
         return baseColumns;
-    }, [approvingId, basePath, canManage, canReview, handleApprove, handleReject, rejectingId, isMentor]);
+    }, [
+        approvingId,
+        basePath,
+        canManage,
+        canReview,
+        handleApprove,
+        handleReject,
+        rejectingId,
+        isMentor,
+    ]);
 
     const resetFilters = () => {
         setCategoryFilter('all');
@@ -461,123 +496,165 @@ export default function KelasIndex({
                         </CardHeader>
                         <CardContent className="grid gap-4 md:grid-cols-3">
                             <div className="rounded-lg border border-muted-foreground/20 p-4">
-                                <p className="text-sm text-muted-foreground">Total Kelas</p>
-                                <p className="text-2xl font-semibold">{summary.totalClass}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Total Kelas
+                                </p>
+                                <p className="text-2xl font-semibold">
+                                    {summary.totalClass}
+                                </p>
                             </div>
                             <div className="rounded-lg border border-muted-foreground/20 p-4">
-                                <p className="text-sm text-muted-foreground">Total Penjualan</p>
-                                <p className="text-2xl font-semibold">{summary.totalSales}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Total Penjualan
+                                </p>
+                                <p className="text-2xl font-semibold">
+                                    {summary.totalSales}
+                                </p>
                             </div>
                             <div className="rounded-lg border border-muted-foreground/20 p-4">
-                                <p className="text-sm text-muted-foreground">Total Pendapatan</p>
-                                <p className="text-2xl font-semibold">{summary.totalRevenue}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    Total Pendapatan
+                                </p>
+                                <p className="text-2xl font-semibold">
+                                    {summary.totalRevenue}
+                                </p>
                             </div>
                         </CardContent>
                     </Card>
                 )}
 
-                <div className="grid gap-6">
-                    <div className="space-y-6">
-                        <Card className="border-muted-foreground/20">
-                            <CardHeader>
-                                <CardTitle>Filter</CardTitle>
-                            </CardHeader>
-                            <CardContent className="grid gap-4 md:grid-cols-4">
-                                <div>
-                                    <label className="text-sm font-medium text-muted-foreground">
-                                        Kategori
-                                    </label>
-                                    <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                                        <SelectTrigger className="mt-1">
-                                            <SelectValue placeholder="Semua kategori" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="all">Semua kategori</SelectItem>
-                                            {categories.map((item) => (
-                                                <SelectItem key={item.id} value={String(item.id)}>
-                                                    {item.name}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                                <div>
-                                    <label className="text-sm font-medium text-muted-foreground">
-                                        Tipe
-                                    </label>
-                                    <Select value={typeFilter} onValueChange={setTypeFilter}>
-                                        <SelectTrigger className="mt-1">
-                                            <SelectValue placeholder="Semua tipe" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="all">Semua tipe</SelectItem>
-                                            {types.map((item) => (
-                                                <SelectItem key={item.id} value={String(item.id)}>
-                                                    {item.name}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                                <div>
-                                    <label className="text-sm font-medium text-muted-foreground">
-                                        Level
-                                    </label>
-                                    <Select value={levelFilter} onValueChange={setLevelFilter}>
-                                        <SelectTrigger className="mt-1">
-                                            <SelectValue placeholder="Semua level" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="all">Semua level</SelectItem>
-                                            {levels.map((item) => (
-                                                <SelectItem key={item.id} value={String(item.id)}>
-                                                    {item.name}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                                <div>
-                                    <label className="text-sm font-medium text-muted-foreground">
-                                        Status
-                                    </label>
-                                    <Select value={statusFilter} onValueChange={setStatusFilter}>
-                                        <SelectTrigger className="mt-1">
-                                            <SelectValue placeholder="Semua status" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="all">Semua status</SelectItem>
-                                            <SelectItem value="draft">Draft</SelectItem>
-                                            <SelectItem value="pending">Menunggu</SelectItem>
-                                            <SelectItem value="approved">Disetujui</SelectItem>
-                                            <SelectItem value="rejected">Ditolak</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                                <div className="md:col-span-4 flex justify-end">
-                                    <Button variant="outline" onClick={resetFilters}>
-                                        Reset
-                                    </Button>
-                                </div>
-                            </CardContent>
-                        </Card>
+                <Card className="oveer border-muted-foreground/20">
+                    <CardHeader>
+                        <CardTitle>Filter</CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-4 md:grid-cols-4">
+                        <div>
+                            <label className="text-sm font-medium text-muted-foreground">
+                                Kategori
+                            </label>
+                            <Select
+                                value={categoryFilter}
+                                onValueChange={setCategoryFilter}
+                            >
+                                <SelectTrigger className="mt-1">
+                                    <SelectValue placeholder="Semua kategori" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua kategori
+                                    </SelectItem>
+                                    {categories.map((item) => (
+                                        <SelectItem
+                                            key={item.id}
+                                            value={String(item.id)}
+                                        >
+                                            {item.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div>
+                            <label className="text-sm font-medium text-muted-foreground">
+                                Tipe
+                            </label>
+                            <Select
+                                value={typeFilter}
+                                onValueChange={setTypeFilter}
+                            >
+                                <SelectTrigger className="mt-1">
+                                    <SelectValue placeholder="Semua tipe" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua tipe
+                                    </SelectItem>
+                                    {types.map((item) => (
+                                        <SelectItem
+                                            key={item.id}
+                                            value={String(item.id)}
+                                        >
+                                            {item.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div>
+                            <label className="text-sm font-medium text-muted-foreground">
+                                Level
+                            </label>
+                            <Select
+                                value={levelFilter}
+                                onValueChange={setLevelFilter}
+                            >
+                                <SelectTrigger className="mt-1">
+                                    <SelectValue placeholder="Semua level" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua level
+                                    </SelectItem>
+                                    {levels.map((item) => (
+                                        <SelectItem
+                                            key={item.id}
+                                            value={String(item.id)}
+                                        >
+                                            {item.name}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div>
+                            <label className="text-sm font-medium text-muted-foreground">
+                                Status
+                            </label>
+                            <Select
+                                value={statusFilter}
+                                onValueChange={setStatusFilter}
+                            >
+                                <SelectTrigger className="mt-1">
+                                    <SelectValue placeholder="Semua status" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">
+                                        Semua status
+                                    </SelectItem>
+                                    <SelectItem value="draft">Draft</SelectItem>
+                                    <SelectItem value="pending">
+                                        Menunggu
+                                    </SelectItem>
+                                    <SelectItem value="approved">
+                                        Disetujui
+                                    </SelectItem>
+                                    <SelectItem value="rejected">
+                                        Ditolak
+                                    </SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="flex justify-end md:col-span-4">
+                            <Button variant="outline" onClick={resetFilters}>
+                                Reset
+                            </Button>
+                        </div>
+                    </CardContent>
+                </Card>
 
-                        <Card className="border-muted-foreground/20">
-                            <CardHeader>
-                                <CardTitle>Daftar Kelas</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <DataTable
-                                    columns={columns}
-                                    data={filteredData}
-                                    searchKey="title"
-                                    searchPlaceholder="Cari berdasarkan judul"
-                                />
-                            </CardContent>
-                        </Card>
-                    </div>
-
-                </div>
+                <Card className="border-muted-foreground/20">
+                    <CardHeader>
+                        <CardTitle>Daftar Kelas</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <DataTable
+                            columns={columns}
+                            data={filteredData}
+                            searchKey="title"
+                            searchPlaceholder="Cari berdasarkan judul"
+                        />
+                    </CardContent>
+                </Card>
 
                 {selectedKelas && (
                     <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
@@ -586,8 +663,9 @@ export default function KelasIndex({
                                 <AlertDialogTitle>Hapus Kelas</AlertDialogTitle>
                                 <AlertDialogDescription>
                                     Apakah Anda yakin ingin menghapus kelas "
-                                    {selectedKelas?.title}"? Tindakan ini tidak dapat dibatalkan dan akan
-                                    menghapus materi terkait.
+                                    {selectedKelas?.title}"? Tindakan ini tidak
+                                    dapat dibatalkan dan akan menghapus materi
+                                    terkait.
                                 </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>

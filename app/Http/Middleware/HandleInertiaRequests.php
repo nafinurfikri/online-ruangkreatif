@@ -177,6 +177,8 @@ class HandleInertiaRequests extends Middleware
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'menus' => $menus,
+            'status'          => session('status') ?? null,
+            'googleData'      => session()->pull('google_register') ?? null,
             'settings' => $settings ? [
                 'site_name' => $settings->site_name,
                 'logo' => $this->resolveSettingAsset($settings->logo),
