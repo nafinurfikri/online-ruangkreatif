@@ -28,6 +28,14 @@ interface MentorDashboardProps {
     }>;
 }
 
+const STATUS_LABEL: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive' | 'outline' }> = {
+    draft: { label: 'Draft', variant: 'secondary' },
+    pending: { label: 'Menunggu Persetujuan', variant: 'outline' },
+    approved: { label: 'Disetujui', variant: 'default' },
+    published: { label: 'Disetujui', variant: 'default' },
+    rejected: { label: 'Ditolak', variant: 'destructive' },
+};
+
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Dashboard Mentor',
@@ -79,6 +87,7 @@ export default function MentorDashboard({ stats, recentCourses }: MentorDashboar
             description: 'Rating dari semua kelas',
         },
     ];
+    
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -134,34 +143,37 @@ export default function MentorDashboard({ stats, recentCourses }: MentorDashboar
                             </p>
                         ) : (
                             <div className="space-y-3">
-                                {recentCourses.map((course) => (
-                                    <div
-                                        key={course.id}
-                                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-4"
-                                    >
-                                        <div className="space-y-1">
-                                            <div className="flex items-center gap-2">
-                                                <h3 className="text-sm font-semibold text-foreground">
-                                                    {course.title}
-                                                </h3>
-                                                <Badge variant={course.status === 'published' ? 'default' : 'secondary'}>
-                                                    {course.status === 'published' ? 'Published' : 'Draft'}
-                                                </Badge>
+                                {recentCourses.map((course) => {
+                                    const statusMeta = STATUS_LABEL[course.status] ?? STATUS_LABEL.draft;
+                                    return (
+                                        <div
+                                            key={course.id}
+                                            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 p-4"
+                                        >
+                                            <div className="space-y-1">
+                                                <div className="flex items-center gap-2">
+                                                    <h3 className="text-sm font-semibold text-foreground">
+                                                        {course.title}
+                                                    </h3>
+                                                    <Badge variant={statusMeta.variant}>
+                                                        {statusMeta.label}
+                                                    </Badge>
+                                                </div>
+                                                <p className="text-xs text-muted-foreground">
+                                                    {course.category?.name ?? 'Tanpa kategori'} • {course.level?.name ?? 'Tanpa level'} • {course.type?.name ?? 'Tanpa tipe'}
+                                                </p>
+                                                <p className="text-xs text-muted-foreground">
+                                                    {course.enrollments_count ?? 0} siswa • {course.views.toLocaleString('id-ID')} views
+                                                </p>
                                             </div>
-                                            <p className="text-xs text-muted-foreground">
-                                                {(course.category?.name ?? 'Tanpa kategori')} • {(course.level?.name ?? 'Tanpa level')} • {(course.type?.name ?? 'Tanpa tipe')}
-                                            </p>
-                                            <p className="text-xs text-muted-foreground">
-                                                {course.enrollments_count ?? 0} siswa • {course.views.toLocaleString('id-ID')} views
-                                            </p>
+                                            <div className="flex items-center gap-2">
+                                                <Button variant="outline" size="sm" asChild>
+                                                    <Link href={`/mentor/kelas/${course.id}`}>Detail</Link>
+                                                </Button>
+                                            </div>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <Button variant="outline" size="sm" asChild>
-                                                <Link href={`/mentor/kelas/${course.id}`}>Detail</Link>
-                                            </Button>
-                                        </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         )}
                     </CardContent>

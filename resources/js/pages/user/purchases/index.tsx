@@ -3,8 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DataTable } from '@/components/ui/data-table';
 import AppLayout from '@/layouts/app-layout';
-import type { Enrollment } from '@/types/enrollment';
 import { cn } from '@/lib/utils';
+import type { Enrollment } from '@/types/enrollment';
 import { Head, Link } from '@inertiajs/react';
 import type { ColumnDef } from '@tanstack/react-table';
 import { useMemo } from 'react';
@@ -69,7 +69,9 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                                     {course.title}
                                 </Link>
                                 {course.shortDescription ? (
-                                    <p className="line-clamp-1 text-xs text-muted-foreground">{course.shortDescription}</p>
+                                    <p className="line-clamp-1 text-xs text-muted-foreground">
+                                        {course.shortDescription}
+                                    </p>
                                 ) : null}
                             </div>
                         </div>
@@ -84,8 +86,17 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                     const style = STATUS_STYLES[status] ?? STATUS_STYLES.active;
 
                     return (
-                        <Badge className={cn('rounded-full border px-3 py-1 text-xs font-semibold capitalize', style.badge)}>
-                            {status === 'active' ? 'Sedang Berjalan' : status === 'completed' ? 'Selesai' : 'Kadaluarsa'}
+                        <Badge
+                            className={cn(
+                                'rounded-full border px-3 py-1 text-xs font-semibold capitalize',
+                                style.badge,
+                            )}
+                        >
+                            {status === 'active'
+                                ? 'Sedang Berjalan'
+                                : status === 'completed'
+                                  ? 'Selesai'
+                                  : 'Kadaluarsa'}
                         </Badge>
                     );
                 },
@@ -104,7 +115,9 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                                     style={{ width: `${progress}%` }}
                                 />
                             </div>
-                            <span className="w-10 text-right text-xs font-semibold text-slate-600">{progress}%</span>
+                            <span className="w-10 text-right text-xs font-semibold text-slate-600">
+                                {progress}%
+                            </span>
                         </div>
                     );
                 },
@@ -113,7 +126,9 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                 accessorKey: 'enrolledAt',
                 header: 'Mulai',
                 cell: ({ row }) => (
-                    <span className="text-sm text-muted-foreground">{formatDate(row.original.enrolledAt)}</span>
+                    <span className="text-sm text-muted-foreground">
+                        {formatDate(row.original.enrolledAt)}
+                    </span>
                 ),
             },
             {
@@ -129,8 +144,16 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                 id: 'actions',
                 header: '',
                 cell: ({ row }) => (
-                    <Button asChild size="sm" variant="outline" className="rounded-full">
-                        <Link href={`/courses/${row.original.course.slug}`} prefetch>
+                    <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="rounded-full"
+                    >
+                        <Link
+                            href={`/courses/${row.original.course.slug}`}
+                            prefetch
+                        >
                             Buka Kelas
                         </Link>
                     </Button>
@@ -140,7 +163,10 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
         ];
     }, []);
 
-    const summary = useMemo(() => getEnrollmentSummary(enrollments), [enrollments]);
+    const summary = useMemo(
+        () => getEnrollmentSummary(enrollments),
+        [enrollments],
+    );
 
     return (
         <AppLayout
@@ -154,12 +180,18 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
             <div className="flex flex-1 flex-col gap-6 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-semibold tracking-tight">Kelas Saya</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight">
+                            Kelas Saya
+                        </h1>
                         <p className="text-sm text-muted-foreground">
-                            Akses seluruh kelas yang sudah kamu ikuti dan lanjutkan progres belajar.
+                            Akses seluruh kelas yang sudah kamu ikuti dan
+                            lanjutkan progres belajar.
                         </p>
                     </div>
-                    <Button asChild className="rounded-full bg-[#8EBE2C] px-5 text-sm font-semibold text-white hover:bg-[#F8BF08]">
+                    <Button
+                        asChild
+                        className="rounded-full bg-[#8EBE2C] px-5 text-sm font-semibold text-white hover:bg-[#F8BF08]"
+                    >
                         <Link href="/kelas">Tambah Kelas Baru</Link>
                     </Button>
                 </div>
@@ -167,11 +199,17 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                 {enrollments.length === 0 ? (
                     <Card className="border-dashed border-slate-200">
                         <CardContent className="flex flex-col items-center gap-3 py-12 text-center text-slate-500">
-                            <p className="text-lg font-semibold text-slate-700">Belum ada kelas yang diikuti</p>
-                            <p className="max-w-md text-sm">
-                                Temukan kelas favoritmu di katalog dan mulai perjalanan belajar dengan mentor berpengalaman.
+                            <p className="text-lg font-semibold text-slate-700">
+                                Belum ada kelas yang diikuti
                             </p>
-                            <Button asChild className="rounded-full bg-[#8EBE2C] px-6 text-white hover:bg-[#F8BF08]">
+                            <p className="max-w-md text-sm">
+                                Temukan kelas favoritmu di katalog dan mulai
+                                perjalanan belajar dengan mentor berpengalaman.
+                            </p>
+                            <Button
+                                asChild
+                                className="rounded-full bg-[#8EBE2C] px-6 text-white hover:bg-[#F8BF08]"
+                            >
                                 <Link href="/kelas">Jelajahi Kelas</Link>
                             </Button>
                         </CardContent>
@@ -180,13 +218,20 @@ export default function PurchasesPage({ enrollments }: PurchasesPageProps) {
                     <>
                         <div className="grid gap-4 md:grid-cols-3">
                             {summary.map((item) => (
-                                <Card key={item.title} className={cn('border', item.style)}>
+                                <Card
+                                    key={item.title}
+                                    className={cn('border', item.style)}
+                                >
                                     <CardContent className="flex flex-col gap-1 p-4">
-                                        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                                        <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                                             {item.title}
                                         </span>
-                                        <span className="text-2xl font-semibold text-slate-900">{item.value}</span>
-                                        <span className="text-xs text-muted-foreground">{item.subtitle}</span>
+                                        <span className="text-2xl font-semibold text-slate-900">
+                                            {item.value}
+                                        </span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {item.subtitle}
+                                        </span>
                                     </CardContent>
                                 </Card>
                             ))}
@@ -248,8 +293,12 @@ function formatDateTime(date?: string | null): string {
 
 function getEnrollmentSummary(enrollments: Enrollment[]) {
     const total = enrollments.length;
-    const active = enrollments.filter((item) => item.status === 'active').length;
-    const completed = enrollments.filter((item) => item.status === 'completed').length;
+    const active = enrollments.filter(
+        (item) => item.status === 'active',
+    ).length;
+    const completed = enrollments.filter(
+        (item) => item.status === 'completed',
+    ).length;
 
     return [
         {

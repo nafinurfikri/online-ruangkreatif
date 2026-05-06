@@ -67,7 +67,7 @@ export function DataTable<TData, TValue>({
             {searchKey && (
                 <div className="flex items-center gap-2">
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Search className="absolute left-3 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-muted-foreground sm:block" />
                         <Input
                             placeholder={searchPlaceholder}
                             value={
@@ -80,7 +80,7 @@ export function DataTable<TData, TValue>({
                                     .getColumn(searchKey)
                                     ?.setFilterValue(event.target.value)
                             }
-                            className="h-11 pl-10"
+                            className="h-11 pl-3 sm:pl-10"
                         />
                     </div>
                 </div>
