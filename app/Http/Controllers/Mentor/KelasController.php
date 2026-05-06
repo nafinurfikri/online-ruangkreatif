@@ -165,6 +165,13 @@ class KelasController extends Controller
         $validated = $this->validateRequest($request, true);
         $validated['discount'] = $validated['discount'] ?? 0;
 
+        if ($kelas->status === Kelas::STATUS_APPROVED) {
+            $validated['status'] = Kelas::STATUS_DRAFT;
+            $validated['approved_at'] = null;
+            $validated['rejected_at'] = null;
+            $validated['rejected_reason'] = null;
+        }
+
         DB::beginTransaction();
 
         try {

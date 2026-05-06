@@ -1,13 +1,13 @@
-import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
-import { Head, Link, useForm } from '@inertiajs/react';
-import { useState } from 'react';
-import { toast } from 'sonner';
-import { ArrowLeft, Plus, Trash2, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import {
     Select,
     SelectContent,
@@ -15,7 +15,13 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Textarea } from '@/components/ui/textarea';
+import AppLayout from '@/layouts/app-layout';
+import { type BreadcrumbItem } from '@/types';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowLeft, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 interface LayoutField {
     key: string;
@@ -54,7 +60,9 @@ const isPdfFile = (file: File | null): boolean => {
 
 export default function CertificatesCreate({ defaultLayout }: Props) {
     const [preview, setPreview] = useState<string | null>(null);
-    const [previewType, setPreviewType] = useState<'image' | 'pdf' | null>(null);
+    const [previewType, setPreviewType] = useState<'image' | 'pdf' | null>(
+        null,
+    );
 
     const form = useForm({
         name: '',
@@ -78,7 +86,11 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
         });
     };
 
-    const handleFieldChange = (index: number, key: keyof LayoutField, value: string) => {
+    const handleFieldChange = (
+        index: number,
+        key: keyof LayoutField,
+        value: string,
+    ) => {
         const fields = [...form.data.layout];
         const field = { ...fields[index] };
 
@@ -132,9 +144,12 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-2xl font-semibold tracking-tight">Tambah Template Sertifikat</h1>
+                        <h1 className="text-2xl font-semibold tracking-tight">
+                            Tambah Template Sertifikat
+                        </h1>
                         <p className="text-sm text-muted-foreground">
-                            Upload file template dan konfigurasi dynamic fields untuk sertifikat.
+                            Upload file template dan konfigurasi dynamic fields
+                            untuk sertifikat.
                         </p>
                     </div>
                 </div>
@@ -143,38 +158,56 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                     <Card className="border-muted-foreground/20">
                         <CardHeader>
                             <CardTitle>Informasi Template</CardTitle>
-                            <CardDescription>Detail basic template sertifikat.</CardDescription>
+                            <CardDescription>
+                                Detail basic template sertifikat.
+                            </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="grid gap-6 md:grid-cols-2">
                                 <div className="space-y-2">
                                     <Label htmlFor="name">
-                                        Nama Template <span className="text-red-500">*</span>
+                                        Nama Template{' '}
+                                        <span className="text-red-500">*</span>
                                     </Label>
                                     <Input
                                         id="name"
                                         value={form.data.name}
-                                        onChange={(e) => form.setData('name', e.target.value)}
+                                        onChange={(e) =>
+                                            form.setData('name', e.target.value)
+                                        }
                                         placeholder="Sertifikat Kelulusan"
                                     />
                                     {form.errors.name && (
-                                        <p className="text-sm text-red-500">{form.errors.name}</p>
+                                        <p className="text-sm text-red-500">
+                                            {form.errors.name}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label htmlFor="is_active">Status</Label>
-                                    <Select value={form.data.is_active} onValueChange={(value) => form.setData('is_active', value)}>
+                                    <Select
+                                        value={form.data.is_active}
+                                        onValueChange={(value) =>
+                                            form.setData('is_active', value)
+                                        }
+                                    >
                                         <SelectTrigger id="is_active">
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="1">Aktif</SelectItem>
-                                            <SelectItem value="0">Nonaktif</SelectItem>
+                                            <SelectItem value="1">
+                                                Aktif
+                                            </SelectItem>
+                                            <SelectItem value="0">
+                                                Nonaktif
+                                            </SelectItem>
                                         </SelectContent>
                                     </Select>
                                     {form.errors.is_active && (
-                                        <p className="text-sm text-red-500">{form.errors.is_active}</p>
+                                        <p className="text-sm text-red-500">
+                                            {form.errors.is_active}
+                                        </p>
                                     )}
                                 </div>
                             </div>
@@ -184,30 +217,44 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                 <Textarea
                                     id="description"
                                     value={form.data.description}
-                                    onChange={(e) => form.setData('description', e.target.value)}
+                                    onChange={(e) =>
+                                        form.setData(
+                                            'description',
+                                            e.target.value,
+                                        )
+                                    }
                                     rows={3}
                                     placeholder="Deskripsi singkat mengenai penggunaan template ini."
                                 />
                                 {form.errors.description && (
-                                    <p className="text-sm text-red-500">{form.errors.description}</p>
+                                    <p className="text-sm text-red-500">
+                                        {form.errors.description}
+                                    </p>
                                 )}
                             </div>
 
                             <div className="space-y-2">
                                 <Label htmlFor="background_image">
-                                    File Template (PDF/Gambar) <span className="text-red-500">*</span>
+                                    File Template (PDF/Gambar){' '}
+                                    <span className="text-red-500">*</span>
                                 </Label>
                                 <Input
                                     id="background_image"
                                     type="file"
                                     accept="image/*,.pdf"
                                     onChange={(e) => {
-                                        const file = e.target.files?.[0] ?? null;
+                                        const file =
+                                            e.target.files?.[0] ?? null;
                                         form.setData('background_image', file);
                                         if (file) {
-                                            const url = URL.createObjectURL(file);
+                                            const url =
+                                                URL.createObjectURL(file);
                                             setPreview(url);
-                                            setPreviewType(isPdfFile(file) ? 'pdf' : 'image');
+                                            setPreviewType(
+                                                isPdfFile(file)
+                                                    ? 'pdf'
+                                                    : 'image',
+                                            );
                                         } else {
                                             setPreview(null);
                                             setPreviewType(null);
@@ -218,18 +265,28 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                     Format: JPG, PNG, WEBP, PDF. Max: 8MB
                                 </p>
                                 {form.errors.background_image && (
-                                    <p className="text-sm text-red-500">{form.errors.background_image}</p>
+                                    <p className="text-sm text-red-500">
+                                        {form.errors.background_image}
+                                    </p>
                                 )}
                             </div>
 
                             {preview && (
                                 <div className="space-y-2">
                                     <Label>Pratinjau Template</Label>
-                                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-muted-foreground/30 bg-muted">
+                                    <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg border border-muted-foreground/30 bg-muted">
                                         {previewType === 'pdf' ? (
-                                            <iframe src={preview} title="Preview sertifikat" className="h-full w-full" />
+                                            <iframe
+                                                src={preview}
+                                                title="Preview sertifikat"
+                                                className="h-full w-full"
+                                            />
                                         ) : (
-                                            <img src={preview} alt="Preview sertifikat" className="h-full w-full object-contain" />
+                                            <img
+                                                src={preview}
+                                                alt="Preview sertifikat"
+                                                className="h-full w-full object-contain"
+                                            />
                                         )}
                                     </div>
                                 </div>
@@ -241,31 +298,50 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                         <CardHeader>
                             <CardTitle>Dynamic Fields</CardTitle>
                             <CardDescription>
-                                Konfigurasi field-field dynamic yang akan di-generate pada sertifikat.
+                                Konfigurasi field-field dynamic yang akan
+                                di-generate pada sertifikat.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="rounded-md bg-muted p-4 text-sm">
-                                <p className="font-medium mb-2">Field Keys yang tersedia:</p>
-                                <ul className="list-disc list-inside space-y-1 text-muted-foreground">
+                                <p className="mb-2 font-medium">
+                                    Field Keys yang tersedia:
+                                </p>
+                                <ul className="list-inside list-disc space-y-1 text-muted-foreground">
                                     <li>
-                                        <code className="text-xs bg-background px-1 py-0.5 rounded">recipient_name</code> - Nama penerima sertifikat
+                                        <code className="rounded bg-background px-1 py-0.5 text-xs">
+                                            recipient_name
+                                        </code>{' '}
+                                        - Nama penerima sertifikat
                                     </li>
                                     <li>
-                                        <code className="text-xs bg-background px-1 py-0.5 rounded">course_name</code> - Nama kursus/kelas
+                                        <code className="rounded bg-background px-1 py-0.5 text-xs">
+                                            course_name
+                                        </code>{' '}
+                                        - Nama kursus/kelas
                                     </li>
                                     <li>
-                                        <code className="text-xs bg-background px-1 py-0.5 rounded">issue_date</code> - Tanggal terbit sertifikat
+                                        <code className="rounded bg-background px-1 py-0.5 text-xs">
+                                            issue_date
+                                        </code>{' '}
+                                        - Tanggal terbit sertifikat
                                     </li>
                                     <li>
-                                        <code className="text-xs bg-background px-1 py-0.5 rounded">certificate_id</code> - ID unik sertifikat
+                                        <code className="rounded bg-background px-1 py-0.5 text-xs">
+                                            certificate_id
+                                        </code>{' '}
+                                        - ID unik sertifikat
                                     </li>
                                     <li>
-                                        <code className="text-xs bg-background px-1 py-0.5 rounded">signature_name</code> - Nama penandatangan
+                                        <code className="rounded bg-background px-1 py-0.5 text-xs">
+                                            signature_name
+                                        </code>{' '}
+                                        - Nama penandatangan
                                     </li>
                                 </ul>
                                 <p className="mt-3 text-muted-foreground">
-                                    Posisi X dan Y dalam persen (0-100). Contoh: X=50, Y=50 untuk tengah template.
+                                    Posisi X dan Y dalam persen (0-100). Contoh:
+                                    X=50, Y=50 untuk tengah template.
                                 </p>
                             </div>
 
@@ -273,15 +349,19 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                 {form.data.layout.map((field, index) => (
                                     <div
                                         key={`${field.key}-${index}`}
-                                        className="rounded-lg border border-muted-foreground/20 p-4 space-y-4"
+                                        className="space-y-4 rounded-lg border border-muted-foreground/20 p-4"
                                     >
                                         <div className="flex items-start justify-between">
-                                            <h4 className="font-medium">Field #{index + 1}</h4>
+                                            <h4 className="font-medium">
+                                                Field #{index + 1}
+                                            </h4>
                                             <Button
                                                 type="button"
                                                 variant="ghost"
                                                 size="icon"
-                                                onClick={() => removeField(index)}
+                                                onClick={() =>
+                                                    removeField(index)
+                                                }
                                             >
                                                 <Trash2 className="h-4 w-4 text-red-500" />
                                             </Button>
@@ -292,7 +372,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                 <Label>Key</Label>
                                                 <Input
                                                     value={field.key}
-                                                    onChange={(e) => handleFieldChange(index, 'key', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'key',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                     placeholder="recipient_name"
                                                 />
                                             </div>
@@ -300,7 +386,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                 <Label>Label</Label>
                                                 <Input
                                                     value={field.label}
-                                                    onChange={(e) => handleFieldChange(index, 'label', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'label',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                     placeholder="Nama Penerima"
                                                 />
                                             </div>
@@ -308,7 +400,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                 <Label>Font Family</Label>
                                                 <Input
                                                     value={field.fontFamily}
-                                                    onChange={(e) => handleFieldChange(index, 'fontFamily', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'fontFamily',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                     placeholder="Inter"
                                                 />
                                             </div>
@@ -319,7 +417,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                     min={0}
                                                     max={100}
                                                     value={field.x}
-                                                    onChange={(e) => handleFieldChange(index, 'x', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'x',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -329,7 +433,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                     min={0}
                                                     max={100}
                                                     value={field.y}
-                                                    onChange={(e) => handleFieldChange(index, 'y', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'y',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -339,7 +449,13 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                     min={8}
                                                     max={120}
                                                     value={field.fontSize}
-                                                    onChange={(e) => handleFieldChange(index, 'fontSize', e.target.value)}
+                                                    onChange={(e) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'fontSize',
+                                                            e.target.value,
+                                                        )
+                                                    }
                                                 />
                                             </div>
                                             <div className="space-y-2">
@@ -374,15 +490,27 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                                 <Label>Perataan</Label>
                                                 <Select
                                                     value={field.align}
-                                                    onValueChange={(value) => handleFieldChange(index, 'align', value)}
+                                                    onValueChange={(value) =>
+                                                        handleFieldChange(
+                                                            index,
+                                                            'align',
+                                                            value,
+                                                        )
+                                                    }
                                                 >
                                                     <SelectTrigger>
                                                         <SelectValue />
                                                     </SelectTrigger>
                                                     <SelectContent>
-                                                        <SelectItem value="left">Kiri</SelectItem>
-                                                        <SelectItem value="center">Tengah</SelectItem>
-                                                        <SelectItem value="right">Kanan</SelectItem>
+                                                        <SelectItem value="left">
+                                                            Kiri
+                                                        </SelectItem>
+                                                        <SelectItem value="center">
+                                                            Tengah
+                                                        </SelectItem>
+                                                        <SelectItem value="right">
+                                                            Kanan
+                                                        </SelectItem>
                                                     </SelectContent>
                                                 </Select>
                                             </div>
@@ -390,7 +518,12 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
                                     </div>
                                 ))}
 
-                                <Button type="button" variant="outline" onClick={addField} className="w-full">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={addField}
+                                    className="w-full"
+                                >
                                     <Plus className="mr-2 h-4 w-4" />
                                     Tambah Field
                                 </Button>
@@ -400,12 +533,18 @@ export default function CertificatesCreate({ defaultLayout }: Props) {
 
                     <div className="flex justify-end gap-3">
                         <Link href="/admin/certificates">
-                            <Button type="button" variant="outline" disabled={form.processing}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                disabled={form.processing}
+                            >
                                 Batal
                             </Button>
                         </Link>
                         <Button type="submit" disabled={form.processing}>
-                            {form.processing ? 'Menyimpan...' : 'Simpan Template'}
+                            {form.processing
+                                ? 'Menyimpan...'
+                                : 'Simpan Template'}
                         </Button>
                     </div>
                 </form>
